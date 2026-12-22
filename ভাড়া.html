@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b5e20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ভাড়ার হিসাব" />
+  <link id="pwaManifestLink" rel="manifest" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" />
+  <title>ভাড়ার হিসাব ও আদায় ব্যবস্থাপনা</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'SolaimanLipi';
+      src: local('SolaimanLipi'),
+           local('SolaimanLipiNormal'),
+           url('https://fonts.maateen.me/solaiman-lipi/font.woff2') format('woff2'),
+           url('https://fonts.maateen.me/solaiman-lipi/font.ttf') format('truetype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body, button, input, select, textarea, table, th, td {
+      font-family: 'SolaimanLipi', 'Noto Serif Bengali', serif;
+    }
+
+    body {
+      background-color: #eef4ee;
+      color: #111827;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sheet-table th,
+    .sheet-table td {
+      border: 1px solid #6fa875;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .sheet-input {
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      background: transparent;
+      outline: none;
+      padding: 9px 6px;
+      font-size: 18.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #000000;
+    }
+
+    .sheet-input:focus {
+      background-color: #fef9c3;
+      box-shadow: inset 0 0 0 2px #16a34a;
+    }
+
+    .sheet-input-date {
+      text-align: right;
+      direction: ltr;
+    }
+
+    .col-hidden {
+      display: none !important;
+    }
+
+    #rentTable.full-sheet-mode {
+      min-width: 1580px;
+    }
+
+    #rentTable.collection-sheet-mode {
+      min-width: 520px;
+    }
+
+    .banner-bg { background: linear-gradient(90deg, #1b5e20 0%, #2e7d32 50%, #1b5e20 100%); }
+    .header-bg { background-color: #388e3c; color: #ffffff; }
+    .total-bg { background-color: #1b5e20; color: #ffffff; }
+    .row-even { background-color: #e8f5e9; }
+    .row-odd { background-color: #ffffff; }
+
+    html.dark body {
+      background-color: #0f1712;
+      color: #e5efe8;
+    }
+
+    html.dark .toolbar-card,
+    html.dark #rentPage,
+    html.dark #electricPage {
+      background-color: #16211a !important;
+      border-color: #2b4734 !important;
+      color: #e5efe8;
+    }
+
+    html.dark .mode-switch-wrap {
+      background-color: #101914 !important;
+      border-color: #2b4734 !important;
+    }
+
+    html.dark #tabElectricBtn {
+      color: #d1fae5 !important;
+    }
+
+    html.dark #tabElectricBtn:hover {
+      background-color: #1f3326 !important;
+    }
+
+    html.dark #monthSwitcher {
+      background-color: #1e2d24 !important;
+      border-color: #365942 !important;
+      color: #ecfdf5 !important;
+    }
+
+    html.dark .month-badge {
+      background-color: #13291b !important;
+      border-color: #2f5c3e !important;
+      color: #86efac !important;
+    }
+
+    html.dark #searchInput {
+      background-color: #1e2d24 !important;
+      border-color: #365942 !important;
+      color: #f1f5f9 !important;
+    }
+
+    html.dark .sheet-table th,
+    html.dark .sheet-table td {
+      border-color: #2f4d39;
+    }
+
+    html.dark .row-even {
+      background-color: #18261d;
+    }
+
+    html.dark .row-odd {
+      background-color: #121c16;
+    }
+
+    html.dark .sheet-input {
+      color: #f3f4f6;
+    }
+
+    html.dark .sheet-input:focus {
+      background-color: #2b3818;
+      box-shadow: inset 0 0 0 2px #22c55e;
+    }
+
+    html.dark [data-gross-idx] {
+      color: #a7f3d0 !important;
+    }
+
+    html.dark [data-due-idx].text-red-700 {
+      color: #fca5a5 !important;
+    }
+
+    html.dark [data-due-idx].text-emerald-800 {
+      color: #6ee7b7 !important;
+    }
+
+    html.dark #electricPage .bg-emerald-50,
+    html.dark #electricPage .bg-emerald-50\/70,
+    html.dark #electricPage .bg-teal-50 {
+      background-color: #1c2c22 !important;
+      border-color: #2f4d39 !important;
+      color: #e2e8f0 !important;
+    }
+
+    html.dark #electricPage .bg-white {
+      background-color: #16211a !important;
+      border-color: #2f4d39 !important;
+      color: #f1f5f9 !important;
+    }
+
+    html.dark #electricPage .text-emerald-900,
+    html.dark #electricPage .text-emerald-950,
+    html.dark #electricPage .text-teal-900,
+    html.dark #electricPage .text-teal-950 {
+      color: #bbf7d0 !important;
+    }
+
+    html.dark #mainMeterModal .bg-white,
+    html.dark #deleteMonthModal .bg-white,
+    html.dark #nextMonthModal .bg-white,
+    html.dark #shareBillModal .bg-white {
+      background-color: #16211a !important;
+      color: #e5efe8 !important;
+      border: 1px solid #2f4d39;
+    }
+
+    html.dark .overflow-menu-panel {
+      background-color: #142018 !important;
+      border-color: #2f5c3e !important;
+      color: #e5efe8 !important;
+    }
+
+    html.dark .overflow-menu-item:hover {
+      background-color: #1e3226 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-2.5 sm:p-4 md:p-6">
+  <div class="max-w-[1600px] mx-auto space-y-4">
+    <!-- Toolbar -->
+    <div class="toolbar-card bg-white/95 rounded-2xl shadow-sm border border-emerald-200/90 p-3 sm:p-4 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="mode-switch-wrap grid grid-cols-2 flex-1 w-full rounded-xl bg-emerald-50 p-1.5 border border-emerald-200 gap-1.5">
+          <button id="tabRentBtn" type="button" class="w-full px-12 py-3.5 rounded-lg text-base sm:text-lg font-extrabold bg-emerald-700 text-white shadow-sm cursor-pointer transition whitespace-nowrap">
+            ভাড়ার হিসাব
+          </button>
+          <button id="tabElectricBtn" type="button" class="w-full px-12 py-3.5 rounded-lg text-base sm:text-lg font-extrabold text-emerald-950 hover:bg-emerald-100 cursor-pointer transition whitespace-nowrap">
+            কারেন্ট বিল হিসাব
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 w-full lg:w-auto shrink-0">
+          <div class="relative flex-1 lg:w-72">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="নাম দিয়ে খুঁজুন..." class="w-full border border-slate-300 bg-slate-50/70 rounded-xl pl-9 pr-3 py-2.5 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+
+          <div class="relative shrink-0">
+            <button id="overflowMenuBtn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white shadow-sm transition active:scale-95 cursor-pointer" title="আরও অপশন ও মাসের শিট">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="5" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="12" cy="19" r="2" />
+              </svg>
+            </button>
+
+            <div id="overflowMenuPanel" class="overflow-menu-panel hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-emerald-200 rounded-2xl shadow-2xl z-[9000] overflow-hidden divide-y divide-emerald-100/80">
+              <div class="p-3.5 bg-emerald-50/70 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 bg-emerald-700 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg month-badge">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span id="activeMonthBadgeText">ডিসেম্বর ২০২৬</span>
+                  </span>
+                  <button id="deleteMonthBtn" type="button" class="inline-flex items-center gap-1 bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:border-slate-200 disabled:cursor-not-allowed font-bold text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer" title="নির্বাচিত মাসের শিট মুছে ফেলুন">
+                    <span>মুছুন</span>
+                  </button>
+                </div>
+                <select id="monthSwitcher" class="w-full bg-white border border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600" title="সংরক্ষিত মাসের শিট নির্বাচন করুন"></select>
+              </div>
+
+              <div class="p-1.5 space-y-0.5">
+                <button id="nextMonthBtn" type="button" class="overflow-menu-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition cursor-pointer">
+                  <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0 font-black">+</span>
+                  <span>নতুন মাস</span>
+                </button>
+
+                <button id="addRowBtn" type="button" class="overflow-menu-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-teal-900 hover:bg-emerald-50 transition cursor-pointer">
+                  <span class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0 font-black">+</span>
+                  <span>নতুন সারি</span>
+                </button>
+
+                <button id="columnManagerBtn" type="button" class="overflow-menu-item w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-slate-900 hover:bg-emerald-50 transition cursor-pointer">
+                  <span class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-slate-800 text-white flex items-center justify-center shrink-0">☷</span>
+                    <span id="columnManagerBtnLabel">কলাম পরিচালনা</span>
+                  </span>
+                </button>
+
+                <button id="backupSettingsBtn" type="button" class="overflow-menu-item w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-emerald-950 hover:bg-emerald-50 transition cursor-pointer">
+                  <span class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-950 text-emerald-300 flex items-center justify-center shrink-0">☁</span>
+                    <span id="backupStatusBtnLabel">থিম ও ব্যাকআপ</span>
+                  </span>
+                </button>
+
+                <button id="exportExcelBtn" type="button" class="overflow-menu-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-emerald-950 hover:bg-emerald-50 transition cursor-pointer">
+                  <span class="w-8 h-8 rounded-lg bg-emerald-900 text-white flex items-center justify-center shrink-0">⬇</span>
+                  <span>Excel ডাউনলোড (ভাড়া + কারেন্ট)</span>
+                </button>
+
+                <button id="installAppBtn" type="button" class="hidden overflow-menu-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-amber-800 hover:bg-amber-50 transition cursor-pointer">
+                  <span class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center shrink-0">📲</span>
+                  <span>অ্যাপ ইনস্টল</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme & Online Backup Modal -->
+    <div id="backupSettingsModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center z-[10050] p-3 sm:p-4">
+      <div class="bg-[#131d17] text-slate-100 border border-emerald-800/70 rounded-3xl shadow-2xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">থিম ও অনলাইন ব্যাকআপ</h2>
+            <p class="text-xs text-emerald-200/80">ডার্ক/লাইট মোড এবং গুগল জিমেইল ব্যাকআপ</p>
+          </div>
+          <button id="closeBackupModalBtn" type="button" class="text-slate-400 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
+          <div class="rounded-2xl bg-[#1b2920] border border-emerald-900/80 p-4 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-900/70 flex items-center justify-center text-emerald-300 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-base font-bold text-white">অ্যাপ থিম</div>
+                <div class="text-xs text-slate-300">সিস্টেম, লাইট অথবা ডার্ক মোড</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-theme-mode="system" class="theme-mode-btn py-2.5 px-3 rounded-xl text-sm font-bold border transition cursor-pointer">সিস্টেম</button>
+              <button type="button" data-theme-mode="light" class="theme-mode-btn py-2.5 px-3 rounded-xl text-sm font-bold border transition cursor-pointer">লাইট</button>
+              <button type="button" data-theme-mode="dark" class="theme-mode-btn py-2.5 px-3 rounded-xl text-sm font-bold border transition cursor-pointer">ডার্ক</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#172b1f] border border-emerald-700/60 p-4 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-full bg-emerald-800/70 flex items-center justify-center text-emerald-300 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-base font-bold text-emerald-300">অনলাইন ব্যাকআপ</div>
+                  <div id="gmailAccountEmail" class="text-xs text-slate-300">জিমেইল যুক্ত নয়</div>
+                </div>
+              </div>
+              <span id="cloudConnectionBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-300 border border-white/10">অসংযুক্ত</span>
+            </div>
+
+            <div id="gmailSignedOutBox" class="space-y-2.5">
+              <input id="gmailInput" type="email" inputmode="email" autocomplete="email" placeholder="আপনার Gmail ঠিকানা লিখুন (যেমন: name@gmail.com)" class="w-full rounded-xl bg-[#0f1712] border border-emerald-800 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button id="gmailSignInBtn" type="button" class="w-full inline-flex items-center justify-center gap-2.5 bg-white hover:bg-emerald-50 text-slate-900 font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                <span>গুগল জিমেইল দিয়ে লগইন করুন</span>
+              </button>
+            </div>
+
+            <div id="gmailSignedInBox" class="hidden space-y-3">
+              <div class="rounded-xl bg-[#0f1712]/80 border border-emerald-800/60 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-white truncate" id="gmailConnectedLabel"></div>
+                  <div class="text-xs text-emerald-200/80">শিট: <strong id="backupSheetName" class="text-white">নভেম্বরের ভাড়া ডিসেম্বরে উঠালাম</strong></div>
+                  <div id="lastBackupMetaText" class="text-xs text-emerald-200/70">সর্বশেষ ব্যাকআপ: এখনো করা হয়নি</div>
+                </div>
+                <button id="gmailSignOutBtn" type="button" class="shrink-0 text-xs font-bold text-red-300 hover:text-red-200 bg-red-950/60 border border-red-800/60 px-3 py-1.5 rounded-lg cursor-pointer">
+                  লগআউট
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button id="backupNowCloudBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+                  <span>এখনই অনলাইন ব্যাকআপ</span>
+                </button>
+                <button id="restoreCloudBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-[#223328] hover:bg-[#2b4033] text-emerald-200 border border-emerald-600/60 font-bold text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+                  <span>অনলাইন থেকে ডাটা ফিরিয়ে আনুন</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-3.5 border-t border-white/10 flex justify-end bg-[#131d17]">
+          <button id="doneBackupModalBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm px-6 py-2.5 rounded-2xl cursor-pointer">ঠিক আছে</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rent Page -->
+    <div id="rentPage" class="bg-white rounded-2xl shadow-md border border-emerald-300 overflow-x-auto">
+      <div class="banner-bg text-white py-3.5 px-4 text-center">
+        <h1 id="bannerTitle" contenteditable="true" class="text-lg sm:text-xl md:text-2xl font-bold tracking-wide outline-none focus:ring-2 focus:ring-amber-300 rounded-lg px-2.5 py-0.5 inline-block"></h1>
+      </div>
+
+      <div id="rentFilterBar" class="bg-emerald-950 text-white px-3 sm:px-4 py-3 border-b border-emerald-800 space-y-2.5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2" role="group" aria-label="ভাড়া স্ট্যাটাস ও আদায়কারী ফিল্টার">
+            <button type="button" data-rent-filter="all" class="rent-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold border transition cursor-pointer bg-emerald-600 border-emerald-400 text-white shadow-sm">সব</button>
+            <button type="button" data-rent-filter="due" class="rent-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold border transition cursor-pointer bg-emerald-900/60 border-emerald-700/80 text-emerald-100 hover:bg-emerald-800">বাকি আছে</button>
+            <button type="button" data-rent-filter="partial" class="rent-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold border transition cursor-pointer bg-emerald-900/60 border-emerald-700/80 text-emerald-100 hover:bg-emerald-800">আংশিক জমা</button>
+            <button type="button" data-rent-filter="paid" class="rent-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold border transition cursor-pointer bg-emerald-900/60 border-emerald-700/80 text-emerald-100 hover:bg-emerald-800">পরিশোধিত</button>
+            <button type="button" data-rent-filter="sabuj" class="rent-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold border transition cursor-pointer bg-emerald-900/60 border-emerald-700/80 text-emerald-100 hover:bg-emerald-800">সবুজ</button>
+            <button type="button" data-rent-filter="zakaria" class="rent-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold border transition cursor-pointer bg-emerald-900/60 border-emerald-700/80 text-emerald-100 hover:bg-emerald-800">জাকারিয়া</button>
+          </div>
+          <div id="collectorSummaryBadge" class="hidden items-center gap-2 bg-emerald-900/90 border border-emerald-500/50 text-emerald-100 text-sm font-extrabold px-3.5 py-2 rounded-xl shrink-0"></div>
+        </div>
+      </div>
+
+      <table id="rentTable" class="sheet-table w-full border-collapse full-sheet-mode">
+        <thead>
+          <tr class="header-bg text-base md:text-lg font-black">
+            <th data-col="date" class="py-3 px-2 min-w-[110px]">তারিখ</th>
+            <th data-col="name" class="py-2.5 px-2 min-w-[135px]">নাম</th>
+            <th data-col="rent" class="py-2.5 px-2 min-w-[100px]">ভাড়া</th>
+            <th data-col="water" class="py-2.5 px-2 min-w-[85px]">পানি</th>
+            <th data-col="broom" class="py-2.5 px-2 min-w-[72px]">ঝাড়ু</th>
+            <th data-col="trash" class="py-2.5 px-2 min-w-[72px]">ময়লা</th>
+            <th data-col="prevDue" class="py-2.5 px-2 min-w-[105px]">পিছনে বাকি</th>
+            <th data-col="gas" class="py-2.5 px-2 min-w-[85px]">গ্যাস</th>
+            <th data-col="electric" class="py-2.5 px-2 min-w-[100px]">কারেন্ট</th>
+            <th data-col="advanceGiven" class="py-2.5 px-2 min-w-[105px]">অগ্রিম দেয়া</th>
+            <th data-col="gross" class="py-2.5 px-2 min-w-[105px]">মোট</th>
+            <th data-col="advanceDeducted" class="py-2.5 px-2 min-w-[105px]">অগ্রিম কাটা</th>
+            <th data-col="paid" class="py-2.5 px-2 min-w-[105px]">জমা</th>
+            <th data-col="due" class="py-2.5 px-2 min-w-[105px]">বাকি</th>
+            <th data-col="collector" class="py-2.5 px-2 min-w-[125px]">নিয়েছে</th>
+            <th data-col="share" class="py-2.5 px-2 min-w-[82px]">শেয়ার</th>
+            <th data-col="delete" class="py-2.5 px-2 min-w-[68px]">মুছুন</th>
+          </tr>
+        </thead>
+        <tbody id="rentTableBody"></tbody>
+        <tfoot id="rentTableFoot">
+          <tr class="total-bg text-base md:text-lg font-black">
+            <td data-col="date" class="py-3 px-2">মোট</td>
+            <td data-col="name" class="py-3 px-2"></td>
+            <td data-col="rent" id="totalRent" class="py-2.5 px-1.5">0</td>
+            <td data-col="water" id="totalWater" class="py-2.5 px-1.5">0</td>
+            <td data-col="broom" id="totalBroom" class="py-2.5 px-1.5">0</td>
+            <td data-col="trash" id="totalTrash" class="py-2.5 px-1.5">0</td>
+            <td data-col="prevDue" id="totalPrevDue" class="py-2.5 px-1.5">0</td>
+            <td data-col="gas" id="totalGas" class="py-2.5 px-1.5">0</td>
+            <td data-col="electric" id="totalElectric" class="py-2.5 px-1.5">0</td>
+            <td data-col="advanceGiven" id="totalAdvanceGiven" class="py-2.5 px-1.5">0</td>
+            <td data-col="gross" id="totalGross" class="py-2.5 px-1.5">0</td>
+            <td data-col="advanceDeducted" id="totalAdvanceDeducted" class="py-2.5 px-1.5">0</td>
+            <td data-col="paid" id="totalPaid" class="py-2.5 px-1.5">0</td>
+            <td data-col="due" id="totalDue" class="py-2.5 px-1.5">0</td>
+            <td data-col="collector" class="py-2.5 px-1.5"></td>
+            <td data-col="share" class="py-2.5 px-1.5"></td>
+            <td data-col="delete" class="py-2.5 px-1.5"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Electric Bill Page -->
+    <div id="electricPage" class="hidden bg-white rounded-2xl shadow-md border border-emerald-300 overflow-hidden">
+      <div class="banner-bg text-white py-3.5 px-4 text-center">
+        <h2 class="text-xl md:text-2xl font-bold tracking-wide">ডেসকো মূল মিটার ও সাব-মিটার (কারেন্ট বিল হিসাব)</h2>
+      </div>
+
+      <div class="p-3 md:p-4 bg-emerald-50 border-b border-emerald-200 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white border-2 border-emerald-700 rounded-xl p-3.5 shadow-sm">
+          <div class="flex items-center justify-between border-b border-emerald-100 pb-2 mb-2.5">
+            <span class="text-base md:text-lg font-black text-emerald-900">মূল মিটার (DESCO)</span>
+            <span id="mainMeterCountBadge" class="bg-emerald-700 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">12 টি</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-emerald-50 rounded-lg p-2 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-800">মোট ইউনিট</div>
+              <div id="mainMeterTotalUnits" class="text-lg md:text-2xl font-black text-emerald-950">0 ইউ</div>
+            </div>
+            <div class="bg-amber-50 rounded-lg p-2 border border-amber-300">
+              <div class="text-xs font-bold text-amber-800">বাকি ইউনিট</div>
+              <div id="mainMeterRemainingUnits" class="text-lg md:text-2xl font-black text-amber-900">0 ইউ</div>
+            </div>
+            <div class="bg-emerald-50 rounded-lg p-2 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-800">মোট বিল</div>
+              <div id="mainMeterTotalBill" class="text-lg md:text-2xl font-black text-emerald-950">৳0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-teal-700 rounded-xl p-3.5 shadow-sm">
+          <div class="flex items-center justify-between border-b border-teal-100 pb-2 mb-2.5">
+            <span class="text-base md:text-lg font-black text-teal-900">সাব-মিটার ও ভর্তুকির হিসাব</span>
+            <span id="subMeterCountBadge" class="bg-teal-700 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">29 টি</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-teal-50 rounded-lg p-2 border border-teal-200">
+              <div class="text-xs font-bold text-teal-800">সাব মোট ইউনিট</div>
+              <div id="electricTotalUnits" class="text-lg md:text-2xl font-black text-teal-950">0 ইউ</div>
+            </div>
+            <div class="bg-teal-50 rounded-lg p-2 border border-teal-200">
+              <div class="text-xs font-bold text-teal-800">সাব মোট বিল</div>
+              <div id="electricTotalAmount" class="text-lg md:text-2xl font-black text-teal-950">৳0</div>
+            </div>
+            <div id="subsidyCard" class="bg-red-50 rounded-lg p-2 border border-red-300">
+              <div id="subsidyLabel" class="text-xs font-bold text-red-800">আমার ভর্তুকি</div>
+              <div id="electricSubsidyAmount" class="text-lg md:text-2xl font-black text-red-900">৳0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 md:p-4 bg-emerald-50/70 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="addMainMeterBtn" type="button" class="bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer">+ নতুন মূল মিটার</button>
+          <button id="addElectricRowBtn" type="button" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer">+ নতুন সাব-মিটার</button>
+          <button id="syncElectricToRentBtn" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">সব কারেন্ট বিল ভাড়া শিটে পাঠান</button>
+        </div>
+        <div id="electricSummaryCounts" class="text-sm font-extrabold text-emerald-950">১২ টি মূল মিটার • ২৯ টি সাব-মিটার</div>
+      </div>
+
+      <div id="electricGroupsContainer" class="p-3 md:p-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Column Manager Modal -->
+  <div id="columnManagerModal" class="fixed inset-0 bg-black/65 hidden items-center justify-center z-[10050] p-3 sm:p-4">
+    <div class="bg-[#232629] text-slate-100 border border-emerald-900/70 rounded-3xl shadow-2xl max-w-md w-full max-h-[86vh] flex flex-col overflow-hidden">
+      <div class="p-5 pb-3 border-b border-white/10 space-y-1">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-white">কলাম পরিচালনা</h2>
+          <button id="closeColumnManagerXBtn" type="button" class="text-slate-400 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+        </div>
+        <p id="columnVisibleCountText" class="text-xs sm:text-sm text-slate-300">দৃশ্যমান: 17/17 • লুকানো কলামের হিসাব ঠিক থাকবে</p>
+        <div class="grid grid-cols-2 gap-2.5 pt-3">
+          <button id="collectionModeBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+            আদায় মোড (৪)
+          </button>
+          <button id="showAllColumnsBtn" type="button" class="bg-[#2c3034] hover:bg-[#363b40] text-slate-100 border border-white/15 font-bold text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+            সব দেখান
+          </button>
+        </div>
+      </div>
+
+      <div id="columnListContainer" class="p-3 sm:p-4 overflow-y-auto flex-1 divide-y divide-white/10"></div>
+
+      <div class="p-4 pt-3 border-t border-white/10 flex justify-end bg-[#232629]">
+        <button id="confirmColumnManagerBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm px-6 py-2.5 rounded-2xl transition cursor-pointer">
+          ঠিক আছে
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Meter Edit Modal -->
+  <div id="mainMeterModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-5 space-y-4">
+      <h2 id="mainMeterModalTitle" class="text-lg font-bold text-emerald-900">মূল মিটার বিল এডিট করুন</h2>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">মূল মিটার নাম্বার (DESCO)</label>
+          <input id="mmNumberInput" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">মূল মিটারের মোট বিল (৳)</label>
+            <input id="mmBillInput" type="number" step="0.01" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">মূল মিটারের মোট ইউনিট</label>
+            <input id="mmUnitsInput" type="number" step="0.01" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">অতিরিক্ত যোগ (টাকা / ইউনিট)</label>
+          <input id="mmExtraRateInput" type="number" step="0.01" value="1" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold" />
+        </div>
+        <div id="mmRatePreview" class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-sm font-bold text-emerald-900 text-center"></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelMainMeterBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-200 hover:bg-slate-300 cursor-pointer">বাতিল</button>
+        <button id="saveMainMeterBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer">সেভ ও রেট সেট করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <datalist id="collectorOptions">
+    <option value="সবুজ"></option>
+    <option value="জাকারিয়া"></option>
+    <option value="সবুজ/জাকারিয়া"></option>
+  </datalist>
+
+  <!-- Delete Month Confirmation Modal -->
+  <div id="deleteMonthModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-5 space-y-4">
+      <h2 class="text-lg font-bold text-red-700">শিট মুছে ফেলার নিশ্চিতকরণ</h2>
+      <p class="text-sm text-slate-700">আপনি কি <strong id="deleteMonthTitleText" class="text-slate-950"></strong> শিটটি স্থায়ীভাবে মুছে ফেলতে চান?</p>
+      <p class="text-xs text-red-600 font-semibold">সতর্কতা: মুছে ফেললে এই মাসের হিসাব আর ফিরিয়ে আনা যাবে না।</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelDeleteMonthBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-200 hover:bg-slate-300 cursor-pointer">বাতিল</button>
+        <button id="confirmDeleteMonthBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer">হ্যাঁ, মুছে ফেলুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Next Month Modal -->
+  <div id="nextMonthModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-5 space-y-4">
+      <h2 class="text-lg font-bold text-emerald-900">নতুন মাসের শিট তৈরি করুন</h2>
+      <p class="text-xs text-slate-600">বর্তমান শিটের প্রতিটি ভাড়াটিয়ার <strong>বাকি</strong> স্বয়ংক্রিয়ভাবে নতুন শিটের <strong>পিছনে বাকি</strong> ঘরে চলে যাবে।</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">নতুন শিটের শিরোনাম</label>
+          <input id="nextMonthTitleInput" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ডিফল্ট তারিখ (যেমন: -01-2027)</label>
+          <input id="nextMonthDateInput" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelNextMonthBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-200 hover:bg-slate-300 cursor-pointer">বাতিল</button>
+        <button id="confirmNextMonthBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer">নতুন শিট তৈরি করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tenant Bill Share Modal -->
+  <div id="shareBillModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-emerald-100 pb-2">
+        <h2 id="shareBillTitle" class="text-lg font-bold text-emerald-900">বিল শেয়ার করুন</h2>
+        <button id="closeShareModalBtn" type="button" class="text-slate-500 hover:text-slate-800 font-bold text-lg px-2 cursor-pointer">✕</button>
+      </div>
+      <textarea id="shareBillText" rows="11" readonly class="w-full border border-emerald-300 bg-emerald-50/50 rounded-lg p-3 text-sm font-bold text-slate-900 leading-relaxed focus:outline-none"></textarea>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button id="copyBillTextBtn" type="button" class="bg-slate-700 hover:bg-slate-800 text-white text-sm font-bold py-2.5 px-3 rounded-lg cursor-pointer transition active:scale-95">টেক্সট কপি</button>
+        <button id="whatsappShareBtn" type="button" class="bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2.5 px-3 rounded-lg cursor-pointer transition active:scale-95">WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 bg-emerald-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-[10000]"></div>
+
+  <script>
+    const STORAGE_KEY = 'rent_sheet_archive_v1';
+    const COLUMN_PREFS_KEY = 'rent_sheet_visible_columns_v1';
+    const THEME_PREF_KEY = 'rent_sheet_theme_mode_v1';
+    const GMAIL_ACCOUNT_KEY = 'rent_sheet_gmail_account_v1';
+    const CLOUD_BACKUP_KEY = 'rent_sheet_cloud_backup_v1';
+    const BANGLA_MONTHS = [
+      'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+      'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+    ];
+    const NUM_FIELDS = ['rent', 'water', 'broom', 'trash', 'prevDue', 'gas', 'electric', 'advanceGiven', 'advanceDeducted', 'paid'];
+    const RENT_COLUMNS = [
+      { key: 'date', label: 'তারিখ' },
+      { key: 'name', label: 'নাম' },
+      { key: 'rent', label: 'ভাড়া' },
+      { key: 'water', label: 'পানি' },
+      { key: 'broom', label: 'ঝাড়ু' },
+      { key: 'trash', label: 'ময়লা' },
+      { key: 'prevDue', label: 'পিছনে বাকি' },
+      { key: 'gas', label: 'গ্যাস' },
+      { key: 'electric', label: 'কারেন্ট' },
+      { key: 'advanceGiven', label: 'অগ্রিম দেয়া' },
+      { key: 'gross', label: 'মোট' },
+      { key: 'advanceDeducted', label: 'অগ্রিম কাটা' },
+      { key: 'paid', label: 'জমা' },
+      { key: 'due', label: 'বাকি' },
+      { key: 'collector', label: 'নিয়েছে' },
+      { key: 'share', label: 'শেয়ার' },
+      { key: 'delete', label: 'মুছুন' }
+    ];
+    const COLLECTION_MODE_KEYS = ['name', 'paid', 'due', 'collector'];
+
+    function loadThemeMode() {
+      try {
+        const m = localStorage.getItem(THEME_PREF_KEY);
+        if (m === 'light' || m === 'dark' || m === 'system') return m;
+      } catch (_) {}
+      return 'system';
+    }
+
+    let themeMode = loadThemeMode();
+
+    function applyThemeMode() {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = themeMode === 'dark' || (themeMode === 'system' && prefersDark);
+      document.documentElement.classList.toggle('dark', isDark);
+
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0f2918' : '#1b5e20');
+
+      document.querySelectorAll('.theme-mode-btn').forEach((btn) => {
+        const active = btn.dataset.themeMode === themeMode;
+        btn.className = `theme-mode-btn py-2.5 px-3 rounded-xl text-sm font-bold border transition cursor-pointer ${
+          active
+            ? 'bg-emerald-700 border-emerald-500 text-white shadow-sm'
+            : 'bg-[#131b16] border-white/15 text-slate-300 hover:bg-[#233229]'
+        }`;
+      });
+    }
+
+    function loadGmailAccount() {
+      try {
+        return (localStorage.getItem(GMAIL_ACCOUNT_KEY) || '').trim();
+      } catch (_) {}
+      return '';
+    }
+
+    let gmailAccount = loadGmailAccount();
+
+    function getAccountBackupKey(email) {
+      return `${CLOUD_BACKUP_KEY}_${String(email || '').toLowerCase()}`;
+    }
+
+    function loadAccountBackup(email) {
+      if (!email) return null;
+      try {
+        const raw = localStorage.getItem(getAccountBackupKey(email));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.archive && Array.isArray(parsed.archive.sheets)) return parsed;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function saveAccountBackup(email, sheetTitle) {
+      if (!email) return;
+      const record = {
+        email: email.toLowerCase(),
+        savedAt: new Date().toISOString(),
+        lastSheetTitle: sheetTitle || '',
+        archive
+      };
+      try { localStorage.setItem(getAccountBackupKey(email), JSON.stringify(record)); } catch (_) {}
+    }
+
+    function formatBackupTime(isoStr) {
+      if (!isoStr) return 'এখনো করা হয়নি';
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return isoStr;
+      return d.toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function updateBackupUI() {
+      const sheet = getActiveSheet();
+      const connected = Boolean(gmailAccount);
+      const record = connected ? loadAccountBackup(gmailAccount) : null;
+
+      const badge = document.getElementById('cloudConnectionBadge');
+      const btnLabel = document.getElementById('backupStatusBtnLabel');
+      const accountEmailEl = document.getElementById('gmailAccountEmail');
+      const signedOutBox = document.getElementById('gmailSignedOutBox');
+      const signedInBox = document.getElementById('gmailSignedInBox');
+      const connectedLabel = document.getElementById('gmailConnectedLabel');
+      const sheetNameEl = document.getElementById('backupSheetName');
+      const metaEl = document.getElementById('lastBackupMetaText');
+
+      if (badge) {
+        badge.textContent = connected ? 'সংযুক্ত' : 'অসংযুক্ত';
+        badge.className = connected
+          ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-700 text-white border border-emerald-400/40'
+          : 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-300 border border-white/10';
+      }
+      if (btnLabel) btnLabel.textContent = connected ? 'ব্যাকআপ • সংযুক্ত' : 'থিম ও ব্যাকআপ';
+      if (accountEmailEl) accountEmailEl.textContent = connected ? gmailAccount : 'জিমেইল যুক্ত নয়';
+      if (signedOutBox) signedOutBox.classList.toggle('hidden', connected);
+      if (signedInBox) signedInBox.classList.toggle('hidden', !connected);
+      if (connectedLabel) connectedLabel.textContent = gmailAccount;
+      if (sheetNameEl) sheetNameEl.textContent = sheet?.title || 'নভেম্বরের ভাড়া ডিসেম্বরে উঠালাম';
+      if (metaEl) {
+        const prefix = record?.lastSheetTitle ? `${record.lastSheetTitle} সর্বশেষ ব্যাকআপ: ` : 'সর্বশেষ ব্যাকআপ: ';
+        metaEl.textContent = `${prefix}${formatBackupTime(record?.savedAt || '')}`;
+      }
+    }
+
+    function loadVisibleColumns() {
+      const allKeys = RENT_COLUMNS.map((c) => c.key);
+      try {
+        const raw = localStorage.getItem(COLUMN_PREFS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            const valid = allKeys.filter((k) => parsed.includes(k));
+            return valid.length > 0 ? valid : [...COLLECTION_MODE_KEYS];
+          }
+        }
+      } catch (_) {}
+      return allKeys;
+    }
+
+    let visibleColumns = loadVisibleColumns();
+
+    function saveVisibleColumns() {
+      try { localStorage.setItem(COLUMN_PREFS_KEY, JSON.stringify(visibleColumns)); } catch (_) {}
+    }
+
+    function applyColumnVisibility() {
+      const table = document.getElementById('rentTable');
+      const visibleSet = new Set(visibleColumns);
+      let visibleCount = 0;
+
+      RENT_COLUMNS.forEach((col) => {
+        const isVisible = visibleSet.has(col.key);
+        if (isVisible) visibleCount++;
+        table.querySelectorAll(`[data-col="${col.key}"]`).forEach((el) => {
+          el.classList.toggle('col-hidden', !isVisible);
+        });
+      });
+
+      const isCollectionMode =
+        visibleColumns.length === COLLECTION_MODE_KEYS.length &&
+        COLLECTION_MODE_KEYS.every((k) => visibleSet.has(k));
+
+      table.classList.toggle('collection-sheet-mode', isCollectionMode);
+      table.classList.toggle('full-sheet-mode', !isCollectionMode);
+
+      const btnLabel = document.getElementById('columnManagerBtnLabel');
+      if (btnLabel) btnLabel.textContent = isCollectionMode ? 'কলাম (৪/১৭)' : 'কলাম পরিচালনা';
+
+      const countText = document.getElementById('columnVisibleCountText');
+      if (countText) countText.textContent = `দৃশ্যমান: ${visibleCount}/${RENT_COLUMNS.length} • লুকানো কলামের হিসাব ঠিক থাকবে`;
+    }
+
+    function renderColumnManagerList() {
+      const container = document.getElementById('columnListContainer');
+      const visibleSet = new Set(visibleColumns);
+      container.innerHTML = RENT_COLUMNS.map((col) => {
+        const isVisible = visibleSet.has(col.key);
+        const eyeSvg = isVisible
+          ? `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+               <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+             </svg>`
+          : `<svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+             </svg>`;
+
+        return `<button type="button" data-toggle-col="${col.key}" class="w-full flex items-center justify-between px-3 py-3.5 text-left hover:bg-white/5 transition cursor-pointer">
+          <span class="text-base font-medium ${isVisible ? 'text-white' : 'text-slate-400'}">${col.label}</span>
+          <span class="shrink-0">${eyeSvg}</span>
+        </button>`;
+      }).join('');
+      applyColumnVisibility();
+    }
+
+    function getDefaultRows() {
+      return [
+        { date: '-12-2026', name: 'ফ্যাক্টরি', rent: 30000, water: 1500, broom: '', trash: '', prevDue: '', gas: '', electric: 5150, advanceGiven: '', advanceDeducted: '', paid: '', collector: '' },
+        { date: '-12-2026', name: 'মাহমুদা', rent: 6500, water: 500, broom: '', trash: '', prevDue: '', gas: '', electric: 434, advanceGiven: '', advanceDeducted: '', paid: 7434, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'ইউসুফ', rent: 6500, water: 500, broom: '', trash: '', prevDue: '', gas: '', electric: 710, advanceGiven: '', advanceDeducted: '', paid: 7710, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'আজিজ', rent: 6500, water: 500, broom: '', trash: '', prevDue: '', gas: '', electric: 360, advanceGiven: '', advanceDeducted: '', paid: 7360, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'আবুল', rent: 6500, water: 500, broom: '', trash: '', prevDue: '', gas: '', electric: 610, advanceGiven: '', advanceDeducted: '', paid: '', collector: '' },
+        { date: '-12-2026', name: 'আপন', rent: 7800, water: 500, broom: '', trash: '', prevDue: '', gas: '', electric: 583, advanceGiven: '', advanceDeducted: '', paid: 8830, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'রিপন', rent: 6500, water: 500, broom: '', trash: '', prevDue: '', gas: '', electric: 572, advanceGiven: '', advanceDeducted: '', paid: '', collector: '' },
+        { date: '-12-2026', name: 'মিলন', rent: 6500, water: 500, broom: '', trash: '', prevDue: '', gas: '', electric: 508, advanceGiven: '', advanceDeducted: '', paid: 7507, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'সিদ্দিক', rent: 6500, water: 500, broom: 100, trash: 100, prevDue: 3500, gas: 1100, electric: 497, advanceGiven: 7000, advanceDeducted: '', paid: 15597, collector: 'জাকারিয়া' },
+        { date: '-12-2026', name: 'ফয়সাল', rent: 11000, water: 500, broom: '', trash: '', prevDue: '', gas: '', electric: 3397, advanceGiven: '', advanceDeducted: '', paid: '', collector: '' },
+        { date: '-12-2026', name: 'মিন্টু', rent: 11000, water: 500, broom: 100, trash: 100, prevDue: '', gas: '', electric: 1306, advanceGiven: '', advanceDeducted: '', paid: 13006, collector: 'জাকারিয়া' },
+        { date: '-12-2026', name: 'সৈকত', rent: 7500, water: 500, broom: 100, trash: 100, prevDue: '', gas: '', electric: 468, advanceGiven: '', advanceDeducted: 7500, paid: 1000, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'মাইনুল', rent: '', water: '', broom: '', trash: 0, prevDue: '', gas: '', electric: 0, advanceGiven: 7500, advanceDeducted: '', paid: 7500, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'জহিরুল', rent: 11000, water: 500, broom: 100, trash: 100, prevDue: '', gas: '', electric: 1085, advanceGiven: '', advanceDeducted: '', paid: 12785, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'রনি', rent: 23000, water: 500, broom: 100, trash: 100, prevDue: 18135, gas: '', electric: 3471, advanceGiven: 2500, advanceDeducted: 23000, paid: '', collector: 'সবুজ/জাকারিয়া' },
+        { date: '-12-2026', name: 'কামাল', rent: 24000, water: '', broom: '', trash: '', prevDue: '', gas: '', electric: '', advanceGiven: 24000, advanceDeducted: '', paid: 48000, collector: '' },
+        { date: '-12-2026', name: 'দেলোয়ার', rent: 8500, water: 500, broom: 100, trash: 100, prevDue: '', gas: 500, electric: 1734, advanceGiven: '', advanceDeducted: '', paid: 11375, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'সুজন', rent: 12000, water: 500, broom: 100, trash: '', prevDue: 16310, gas: '', electric: 5440, advanceGiven: '', advanceDeducted: '', paid: 13500, collector: 'জাকারিয়া' },
+        { date: '-12-2026', name: 'আকতার', rent: 12000, water: '', broom: 100, trash: '', prevDue: '', gas: '', electric: 2045, advanceGiven: '', advanceDeducted: '', paid: '', collector: '' },
+        { date: '-12-2026', name: 'আফরিন', rent: 8000, water: 500, broom: 100, trash: 100, prevDue: '', gas: '', electric: 528, advanceGiven: 8000, advanceDeducted: '', paid: 16700, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'পিয়া হাসান', rent: 12000, water: 500, broom: 100, trash: 100, prevDue: '', gas: '', electric: 1410, advanceGiven: '', advanceDeducted: '', paid: 14110, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'সোহেল', rent: 12000, water: 500, broom: 100, trash: 100, prevDue: 79523, gas: '', electric: 5047, advanceGiven: '', advanceDeducted: '', paid: 40000, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'মাদরাসা', rent: 34000, water: 2000, broom: '', trash: 100, prevDue: 35004, gas: '', electric: 9047, advanceGiven: '', advanceDeducted: '', paid: 65000, collector: 'সবুজ/জাকারিয়া' },
+        { date: '-12-2026', name: 'হোটেল', rent: 49500, water: 7000, broom: '', trash: '', prevDue: '', gas: '', electric: 14528, advanceGiven: '', advanceDeducted: '', paid: 70530, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'বাবু', rent: 8000, water: '', broom: '', trash: '', prevDue: '', gas: '', electric: 143, advanceGiven: '', advanceDeducted: '', paid: 8143, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'মামী', rent: 8000, water: '', broom: '', trash: '', prevDue: '', gas: '', electric: 322, advanceGiven: '', advanceDeducted: '', paid: 8322, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'সবুজ', rent: 13000, water: '', broom: '', trash: '', prevDue: '', gas: '', electric: 2538, advanceGiven: '', advanceDeducted: '', paid: 15538, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'সুমন', rent: 20000, water: '', broom: '', trash: '', prevDue: '', gas: '', electric: 1162, advanceGiven: '', advanceDeducted: '', paid: 21162, collector: 'সবুজ' },
+        { date: '-12-2026', name: 'মিলন', rent: 2700, water: '', broom: 100, trash: '', prevDue: '', gas: '', electric: 258, advanceGiven: '', advanceDeducted: '', paid: '', collector: '' },
+        { date: '-12-2026', name: 'জসিম', rent: 2700, water: '', broom: 100, trash: '', prevDue: '', gas: '', electric: 380, advanceGiven: '', advanceDeducted: '', paid: '', collector: '' },
+        { date: '-12-2026', name: 'মাহবুব', rent: 3000, water: '', broom: '', trash: '', prevDue: 710, gas: '', electric: 81, advanceGiven: '', advanceDeducted: '', paid: '', collector: '' },
+        { date: '-12-2026', name: 'কায়েস', rent: 30000, water: '', broom: '', trash: '', prevDue: '', gas: '', electric: '', advanceGiven: '', advanceDeducted: '', paid: '', collector: '' },
+        { date: '-12-2026', name: 'নূরুল', rent: 40000, water: '', broom: '', trash: '', prevDue: '', gas: '', electric: '', advanceGiven: '', advanceDeducted: 40000, paid: '', collector: 'সবুজ' }
+      ];
+    }
+
+    function getDefaultMainMeters() {
+      return [
+        { id: '22040413', totalBill: 10216, totalUnits: 791, extraPerUnit: 1, subs: [{ subNo: 1, name: 'চুল ফ্যাক্টরি', rentName: 'ফ্যাক্টরি', prevReading: 853, currReading: 1223 }] },
+        { id: '22040414', totalBill: 4467, totalUnits: 456, extraPerUnit: 1, subs: [
+          { subNo: 1, name: 'আপন', rentName: 'আপন', prevReading: 10430, currReading: 10484 },
+          { subNo: 2, name: 'রিপন', rentName: 'রিপন', prevReading: 13619, currReading: 13672 },
+          { subNo: 3, name: 'মিলন', rentName: 'মিলন', prevReading: 12730, currReading: 12777 },
+          { subNo: 4, name: 'সিদ্দিক', rentName: 'সিদ্দিক', prevReading: 14400, currReading: 14446 }
+        ]},
+        { id: '22040415', totalBill: 1829, totalUnits: 222, extraPerUnit: 1, subs: [
+          { subNo: 1, name: 'মাহমুদা', rentName: 'মাহমুদা', prevReading: 6305, currReading: 6352 },
+          { subNo: 2, name: 'ইউসুফ', rentName: 'ইউসুফ', prevReading: 910, currReading: 987 },
+          { subNo: 3, name: 'আজিজ', rentName: 'আজিজ', prevReading: 8923, currReading: 8962 },
+          { subNo: 4, name: 'আবুল হোসেন', rentName: 'আবুল', prevReading: 9697, currReading: 9763 }
+        ]},
+        { id: '41173576', totalBill: 21395, totalUnits: 1268, extraPerUnit: 1, subs: [
+          { subNo: 1, name: 'বরিশাল হোটেল', rentName: 'হোটেল', prevReading: 26869, currReading: 27682 },
+          { subNo: 2, name: 'বাবু', rentName: 'বাবু', prevReading: 1662, currReading: 1670 },
+          { subNo: 3, name: 'মামী', rentName: 'মামী', prevReading: 4191, currReading: 4209 },
+          { subNo: 4, name: 'সবুজ', rentName: 'সবুজ', prevReading: 7898, currReading: 8040 },
+          { subNo: 5, name: 'সুমন', rentName: 'সুমন', prevReading: 2265, currReading: 2330 }
+        ]},
+        { id: '41173578', totalBill: 6216, totalUnits: 567, extraPerUnit: 1, subs: [
+          { subNo: 1, name: 'সোহেল', rentName: 'সোহেল', prevReading: 0, currReading: 422 },
+          { subNo: 2, name: 'দেলোয়ার', rentName: 'দেলোয়ার', prevReading: 5951, currReading: 6096 }
+        ]},
+        { id: '41173579', totalBill: 2431, totalUnits: 285, extraPerUnit: 1, subs: [
+          { subNo: 1, name: 'পিয়া হাসান', rentName: 'পিয়া হাসান', prevReading: 0, currReading: 0 },
+          { subNo: 2, name: 'মিন্টু রহমান', rentName: 'মিন্টু', prevReading: 2537, currReading: 2674 }
+        ]},
+        { id: '41173580', totalBill: 878, totalUnits: 117, extraPerUnit: 1, subs: [
+          { subNo: 1, name: 'আফরিন', rentName: 'আফরিন', prevReading: 0, currReading: 0 },
+          { subNo: 2, name: 'সৈকত', rentName: 'সৈকত', prevReading: 1181, currReading: 1236 }
+        ]},
+        { id: '41173581', totalBill: 2806, totalUnits: 323, extraPerUnit: 1, subs: [
+          { subNo: 1, name: 'আকতার', rentName: 'আকতার', prevReading: 0, currReading: 211 },
+          { subNo: 2, name: 'জহিরুল ইসলাম', rentName: 'জহিরুল', prevReading: 9429, currReading: 9541 }
+        ]},
+        { id: '41173582', totalBill: 4955, totalUnits: 487, extraPerUnit: 1, subs: [{ subNo: 1, name: 'সুজন', rentName: 'সুজন', prevReading: 0, currReading: 487 }] },
+        { id: '41173583', totalBill: 3049, totalUnits: 347, extraPerUnit: 1, subs: [{ subNo: 1, name: 'ফয়সাল', rentName: 'ফয়সাল', prevReading: 0, currReading: 347 }] },
+        { id: '41173584', totalBill: 9120, totalUnits: 726, extraPerUnit: 1, subs: [
+          { subNo: 1, name: 'রনি', rentName: 'রনি', prevReading: 1193, currReading: 1460 },
+          { subNo: 2, name: 'মিলন', rentName: 'মিলন', prevReading: 3248, currReading: 3267 },
+          { subNo: 3, name: 'জসিম', rentName: 'জসিম', prevReading: 3289, currReading: 3317 },
+          { subNo: 4, name: 'মাহবুব', rentName: 'মাহবুব', prevReading: 7410, currReading: 7416 }
+        ]},
+        { id: '22030686', totalBill: 8360, totalUnits: 688, extraPerUnit: 1, subs: [{ subNo: 1, name: 'মাদরাসা', rentName: 'মাদরাসা', prevReading: 0, currReading: 688 }] }
+      ];
+    }
+
+    const LEGACY_DEFAULT_TITLE = 'নভেম্বর মাসের ভাড়া ডিসেম্বর মাসে উঠানো হলো';
+    const NEW_DEFAULT_TITLE = 'নভেম্বরের ভাড়া ডিসেম্বরে উঠালাম';
+
+    function loadArchive() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.sheets) && parsed.sheets.length > 0) {
+            parsed.sheets.forEach((s) => {
+              if (s && s.title === LEGACY_DEFAULT_TITLE) s.title = NEW_DEFAULT_TITLE;
+            });
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return {
+        activeId: 'nov-2026',
+        sheets: [{ id: 'nov-2026', title: NEW_DEFAULT_TITLE, defaultDate: '-12-2026', rows: getDefaultRows() }]
+      };
+    }
+
+    let archive = loadArchive();
+    let activePage = 'rent';
+    let rentStatusFilter = 'all';
+    let editingMainMeterId = null;
+
+    const toNum = (v) => {
+      if (v === '' || v === null || v === undefined) return 0;
+      const n = Number(String(v).replace(/,/g, '').trim());
+      return Number.isFinite(n) ? n : 0;
+    };
+    const formatNum = (n) => {
+      const r = Math.round(n);
+      return r === 0 ? '' : r.toLocaleString('en-US');
+    };
+    const formatInputVal = (v) => {
+      if (v === '' || v === null || v === undefined) return '';
+      const raw = String(v).replace(/,/g, '').trim();
+      if (raw === '') return '';
+      const n = Number(raw);
+      return Number.isFinite(n) ? (n === 0 ? '' : n.toLocaleString('en-US')) : v;
+    };
+
+    function saveArchive() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(archive)); } catch (_) {}
+    }
+
+    function getActiveSheet() {
+      const sheet = archive.sheets.find((s) => s.id === archive.activeId) || archive.sheets[0];
+      if (!Array.isArray(sheet.mainMeters) || sheet.mainMeters.length === 0) sheet.mainMeters = getDefaultMainMeters();
+      return sheet;
+    }
+
+    function extractBadgeLabel(sheet) {
+      const title = String(sheet?.title || '');
+      const m = title.match(new RegExp(`(${BANGLA_MONTHS.join('|')})\\s*\\d{4}`));
+      if (m) return m[0];
+      const dateStr = String(sheet?.defaultDate || '');
+      const dm = dateStr.match(/-(\d{2})-(\d{4})/);
+      if (dm) {
+        const monthIdx = Number(dm[1]) - 1;
+        if (BANGLA_MONTHS[monthIdx]) return `${BANGLA_MONTHS[monthIdx]} ${dm[2]}`;
+      }
+      return 'ডিসেম্বর ২০২৬';
+    }
+
+    function getMainMeterRate(mm) {
+      const units = toNum(mm.totalUnits);
+      const baseRate = units > 0 ? toNum(mm.totalBill) / units : 0;
+      return { finalRate: baseRate + toNum(mm.extraPerUnit) };
+    }
+
+    function computeRow(row) {
+      const gross = toNum(row.rent) + toNum(row.water) + toNum(row.broom) + toNum(row.trash) +
+        toNum(row.prevDue) + toNum(row.gas) + toNum(row.electric) + toNum(row.advanceGiven);
+      const due = gross - toNum(row.advanceDeducted) - toNum(row.paid);
+      return { gross, due };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function setActivePage(page) {
+      activePage = page;
+      const isElectric = page === 'electric';
+      document.getElementById('rentPage').classList.toggle('hidden', isElectric);
+      document.getElementById('electricPage').classList.toggle('hidden', !isElectric);
+      document.getElementById('tabRentBtn').className = `w-full px-12 py-3.5 rounded-lg text-base sm:text-lg font-extrabold cursor-pointer transition whitespace-nowrap ${!isElectric ? 'bg-emerald-700 text-white shadow-sm' : 'text-emerald-950 hover:bg-emerald-100'}`;
+      document.getElementById('tabElectricBtn').className = `w-full px-12 py-3.5 rounded-lg text-base sm:text-lg font-extrabold cursor-pointer transition whitespace-nowrap ${isElectric ? 'bg-emerald-700 text-white shadow-sm' : 'text-emerald-950 hover:bg-emerald-100'}`;
+      if (isElectric) renderElectricTable();
+      else renderTable();
+    }
+
+    function renderMonthSwitcher() {
+      const sheet = getActiveSheet();
+      const badgeEl = document.getElementById('activeMonthBadgeText');
+      if (badgeEl) badgeEl.textContent = extractBadgeLabel(sheet);
+      const sel = document.getElementById('monthSwitcher');
+      sel.innerHTML = archive.sheets.map((s) => `<option value="${s.id}" ${s.id === archive.activeId ? 'selected' : ''}>${s.title}</option>`).join('');
+      const delBtn = document.getElementById('deleteMonthBtn');
+      if (delBtn) delBtn.disabled = archive.sheets.length <= 1;
+      updateBackupUI();
+    }
+
+    function getFilteredRows() {
+      const sheet = getActiveSheet();
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      return sheet.rows
+        .map((row, index) => ({ row, index }))
+        .filter(({ row, index }) => {
+          const match = !q || String(index + 1) === q || String(row.name || '').toLowerCase().includes(q) || String(row.collector || '').toLowerCase().includes(q);
+          if (!match) return false;
+          const calc = computeRow(row);
+          const paidTotal = toNum(row.paid) + toNum(row.advanceDeducted);
+          const collectorText = String(row.collector || '').trim();
+          if (rentStatusFilter === 'due') return calc.due > 0;
+          if (rentStatusFilter === 'partial') return calc.due > 0 && paidTotal > 0;
+          if (rentStatusFilter === 'paid') return calc.gross > 0 && calc.due <= 0;
+          if (rentStatusFilter === 'sabuj') return collectorText.includes('সবুজ');
+          if (rentStatusFilter === 'zakaria') return collectorText.includes('জাকারিয়া');
+          return true;
+        });
+    }
+
+    function updateCollectorSummary(filteredRows) {
+      const badge = document.getElementById('collectorSummaryBadge');
+      if (!badge) return;
+      if (rentStatusFilter !== 'sabuj' && rentStatusFilter !== 'zakaria') {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+        badge.textContent = '';
+        return;
+      }
+      const label = rentStatusFilter === 'sabuj' ? 'সবুজ' : 'জাকারিয়া';
+      let totalPaid = 0;
+      let totalAdvDed = 0;
+      filteredRows.forEach(({ row }) => {
+        totalPaid += toNum(row.paid);
+        totalAdvDed += toNum(row.advanceDeducted);
+      });
+      const extraNote = totalAdvDed > 0 ? ` (অগ্রিম কাটা: ৳${formatNum(totalAdvDed)})` : '';
+      badge.textContent = `${label} মোট নিয়েছে: ৳${formatNum(totalPaid)} • ${filteredRows.length} টি হিসাব${extraNote}`;
+      badge.classList.remove('hidden');
+      badge.classList.add('flex');
+    }
+
+    function updateTotals() {
+      const sheet = getActiveSheet();
+      const sum = { rent: 0, water: 0, broom: 0, trash: 0, prevDue: 0, gas: 0, electric: 0, advanceGiven: 0, gross: 0, advanceDeducted: 0, paid: 0, due: 0 };
+      sheet.rows.forEach((r) => {
+        NUM_FIELDS.forEach((f) => { sum[f] += toNum(r[f]); });
+        const calc = computeRow(r);
+        sum.gross += calc.gross;
+        sum.due += calc.due;
+      });
+      const map = {
+        totalRent: sum.rent, totalWater: sum.water, totalBroom: sum.broom, totalTrash: sum.trash,
+        totalPrevDue: sum.prevDue, totalGas: sum.gas, totalElectric: sum.electric, totalAdvanceGiven: sum.advanceGiven,
+        totalGross: sum.gross, totalAdvanceDeducted: sum.advanceDeducted, totalPaid: sum.paid, totalDue: sum.due
+      };
+      Object.entries(map).forEach(([id, val]) => { document.getElementById(id).textContent = formatNum(val); });
+    }
+
+    function renderTable() {
+      const sheet = getActiveSheet();
+      document.getElementById('bannerTitle').textContent = sheet.title;
+      const filteredRows = getFilteredRows();
+      updateCollectorSummary(filteredRows);
+      const tbody = document.getElementById('rentTableBody');
+      tbody.innerHTML = filteredRows.map(({ row, index }, vi) => {
+        const calc = computeRow(row);
+        const beforeGrossFields = ['rent', 'water', 'broom', 'trash', 'prevDue', 'gas', 'electric', 'advanceGiven'];
+        const afterGrossFields = ['advanceDeducted', 'paid'];
+        return `<tr class="${vi % 2 === 0 ? 'row-even' : 'row-odd'}">
+          <td data-col="date"><input class="sheet-input sheet-input-date" data-idx="${index}" data-field="date" value="${escapeHtml(row.date ?? '')}" /></td>
+          <td data-col="name"><input class="sheet-input font-semibold" data-idx="${index}" data-field="name" value="${escapeHtml(row.name ?? '')}" /></td>
+          ${beforeGrossFields.map((f) => `<td data-col="${f}"><input class="sheet-input" data-idx="${index}" data-field="${f}" data-num="1" value="${escapeHtml(formatInputVal(row[f]))}" /></td>`).join('')}
+          <td data-col="gross" class="font-black text-[17.5px] text-emerald-950" data-gross-idx="${index}">${formatNum(calc.gross)}</td>
+          ${afterGrossFields.map((f) => `<td data-col="${f}"><input class="sheet-input" data-idx="${index}" data-field="${f}" data-num="1" value="${escapeHtml(formatInputVal(row[f]))}" /></td>`).join('')}
+          <td data-col="due" class="font-black text-[17.5px] ${calc.due > 0 ? 'text-red-700' : 'text-emerald-800'}" data-due-idx="${index}">${formatNum(calc.due)}</td>
+          <td data-col="collector"><input class="sheet-input" list="collectorOptions" data-idx="${index}" data-field="collector" value="${escapeHtml(row.collector ?? '')}" /></td>
+          <td data-col="share"><button type="button" data-share="${index}" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-md cursor-pointer">শেয়ার</button></td>
+          <td data-col="delete"><button type="button" data-del="${index}" class="text-red-600 hover:text-red-800 font-bold px-2 py-1 cursor-pointer">✕</button></td>
+        </tr>`;
+      }).join('');
+      updateTotals();
+      applyColumnVisibility();
+    }
+
+    function updateElectricSummaryAndRow(mIdx, sIdx) {
+      const sheet = getActiveSheet();
+      const mm = sheet.mainMeters[mIdx];
+      if (!mm) return;
+      const { finalRate } = getMainMeterRate(mm);
+
+      if (sIdx !== undefined && mm.subs[sIdx]) {
+        const sub = mm.subs[sIdx];
+        const u = Math.max(0, toNum(sub.currReading) - toNum(sub.prevReading));
+        const b = Math.round(u * finalRate);
+        const unitEl = document.querySelector(`[data-sub-units="${mIdx}-${sIdx}"]`);
+        const billEl = document.querySelector(`[data-sub-bill="${mIdx}-${sIdx}"]`);
+        const assignSel = document.querySelector(`[data-assign-mm="${mIdx}"][data-assign-sub="${sIdx}"]`);
+        if (unitEl) unitEl.textContent = formatNum(u);
+        if (billEl) billEl.textContent = `৳${formatNum(b)}`;
+        if (assignSel) assignSel.dataset.assignBill = b;
+      }
+
+      let totalUnitsAll = 0, totalBillAll = 0, totalSubCount = 0, mainTotalUnitsAll = 0, mainTotalBillAll = 0;
+      sheet.mainMeters.forEach((meter, idx) => {
+        mainTotalUnitsAll += toNum(meter.totalUnits);
+        mainTotalBillAll += toNum(meter.totalBill);
+        const r = getMainMeterRate(meter).finalRate;
+        let gUnits = 0, gBill = 0;
+        meter.subs.forEach((sub) => {
+          const u = Math.max(0, toNum(sub.currReading) - toNum(sub.prevReading));
+          gUnits += u;
+          gBill += Math.round(u * r);
+        });
+        totalUnitsAll += gUnits;
+        totalBillAll += gBill;
+        totalSubCount += meter.subs.length;
+
+        if (idx === mIdx) {
+          const rem = toNum(meter.totalUnits) - gUnits;
+          const diff = toNum(meter.totalBill) - gBill;
+          const remEl = document.querySelector(`[data-mm-rem="${mIdx}"]`);
+          const diffEl = document.querySelector(`[data-mm-diff="${mIdx}"]`);
+          const totEl = document.querySelector(`[data-mm-tot="${mIdx}"]`);
+          if (remEl) remEl.textContent = `বাকি: ${formatNum(rem)} ইউ`;
+          if (diffEl) {
+            diffEl.className = `${diff > 0 ? 'bg-red-500 text-white' : 'bg-emerald-400 text-emerald-950'} px-2 py-0.5 rounded font-black`;
+            diffEl.textContent = `${diff >= 0 ? 'ভর্তুকি' : 'অতিরিক্ত'}: ৳${formatNum(Math.abs(diff))}`;
+          }
+          if (totEl) totEl.innerHTML = `৳${formatNum(gBill)} <span class="text-emerald-200 font-bold ml-1">(${formatNum(gUnits)} ইউ)</span>`;
+        }
+      });
+
+      document.getElementById('mainMeterCountBadge').textContent = `${sheet.mainMeters.length} টি`;
+      document.getElementById('mainMeterTotalUnits').textContent = `${formatNum(mainTotalUnitsAll)} ইউ`;
+      document.getElementById('mainMeterRemainingUnits').textContent = `${formatNum(mainTotalUnitsAll - totalUnitsAll)} ইউ`;
+      document.getElementById('mainMeterTotalBill').textContent = `৳${formatNum(mainTotalBillAll)}`;
+      document.getElementById('subMeterCountBadge').textContent = `${totalSubCount} টি`;
+      document.getElementById('electricTotalUnits').textContent = `${formatNum(totalUnitsAll)} ইউ`;
+      document.getElementById('electricTotalAmount').textContent = `৳${formatNum(totalBillAll)}`;
+
+      const subsidy = mainTotalBillAll - totalBillAll;
+      const card = document.getElementById('subsidyCard');
+      const label = document.getElementById('subsidyLabel');
+      const amt = document.getElementById('electricSubsidyAmount');
+      card.className = `rounded-lg p-2 border ${subsidy >= 0 ? 'bg-red-50 border-red-300' : 'bg-emerald-50 border-emerald-300'}`;
+      label.className = `text-xs font-bold ${subsidy >= 0 ? 'text-red-800' : 'text-emerald-800'}`;
+      label.textContent = subsidy >= 0 ? 'আমার ভর্তুকি (কম আদায়)' : 'অতিরিক্ত আদায়';
+      amt.className = `text-lg md:text-2xl font-black ${subsidy >= 0 ? 'text-red-900' : 'text-emerald-900'}`;
+      amt.textContent = `৳${formatNum(Math.abs(subsidy))}`;
+      document.getElementById('electricSummaryCounts').textContent = `${sheet.mainMeters.length} টি মূল মিটার • ${totalSubCount} টি সাব-মিটার`;
+    }
+
+    function renderElectricTable() {
+      const sheet = getActiveSheet();
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const container = document.getElementById('electricGroupsContainer');
+
+      const cards = sheet.mainMeters.map((mm, mIdx) => {
+        const { finalRate } = getMainMeterRate(mm);
+        let groupUnits = 0, groupBill = 0;
+        mm.subs.forEach((sub) => {
+          const u = Math.max(0, toNum(sub.currReading) - toNum(sub.prevReading));
+          groupUnits += u;
+          groupBill += Math.round(u * finalRate);
+        });
+
+        const matchingSubs = mm.subs.map((sub, sIdx) => ({ sub, sIdx })).filter(({ sub }) =>
+          !q || String(mm.id).toLowerCase().includes(q) || String(sub.name || '').toLowerCase().includes(q) || String(sub.rentName || '').toLowerCase().includes(q)
+        );
+        if (q && matchingSubs.length === 0 && !String(mm.id).toLowerCase().includes(q)) return '';
+
+        const remainingUnits = toNum(mm.totalUnits) - groupUnits;
+        const groupSubsidy = toNum(mm.totalBill) - groupBill;
+
+        return `<div class="border border-emerald-400 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-emerald-800 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-base font-extrabold">মূল মিটার: ${mm.id}</span>
+              <button type="button" data-edit-mm="${mIdx}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-md cursor-pointer">বিল এডিট</button>
+              <span class="bg-emerald-950/80 border border-emerald-400/50 text-emerald-100 text-xs font-extrabold px-2.5 py-1 rounded-md">মূল বিল: ৳${formatNum(mm.totalBill)} • ${formatNum(mm.totalUnits)} ইউ</span>
+            </div>
+            <div class="text-sm font-extrabold flex flex-wrap items-center gap-2">
+              <span data-mm-rem="${mIdx}" class="bg-amber-400 text-emerald-950 px-2 py-0.5 rounded font-black">বাকি: ${formatNum(remainingUnits)} ইউ</span>
+              <span data-mm-diff="${mIdx}" class="${groupSubsidy > 0 ? 'bg-red-500 text-white' : 'bg-emerald-400 text-emerald-950'} px-2 py-0.5 rounded font-black">${groupSubsidy >= 0 ? 'ভর্তুকি' : 'অতিরিক্ত'}: ৳${formatNum(Math.abs(groupSubsidy))}</span>
+              <span data-mm-tot="${mIdx}">৳${formatNum(groupBill)} <span class="text-emerald-200 font-bold ml-1">(${formatNum(groupUnits)} ইউ)</span></span>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="sheet-table w-full border-collapse min-w-[780px]">
+              <thead>
+                <tr class="header-bg text-xs md:text-sm font-extrabold">
+                  <th class="py-2 px-2 w-16">সাব নং</th><th class="py-2 px-2 w-40">সাব-মিটার নাম</th><th class="py-2 px-2 w-56">কারেন্ট বিল</th>
+                  <th class="py-2 px-2 w-28">বর্তমান ইউনিট</th><th class="py-2 px-2 w-28">আগের ইউনিট</th><th class="py-2 px-2 w-24">ব্যবহৃত ইউ</th>
+                  <th class="py-2 px-2 w-24">রেট(৳/ইউ)</th><th class="py-2 px-2 w-12">মুছুন</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${matchingSubs.map(({ sub, sIdx }, vi) => {
+                  const u = Math.max(0, toNum(sub.currReading) - toNum(sub.prevReading));
+                  const b = Math.round(u * finalRate);
+                  const opts = sheet.rows.map((r, rIdx) => r.name ? `<option value="${rIdx}" ${sub.rentName === String(r.name).trim() ? 'selected' : ''}>${rIdx + 1}. ${r.name}</option>` : '').join('');
+                  return `<tr class="${vi % 2 === 0 ? 'row-even' : 'row-odd'}">
+                    <td class="font-bold text-sm">সাব-${sub.subNo || sIdx + 1}</td>
+                    <td><input class="sheet-input font-semibold" data-midx="${mIdx}" data-sidx="${sIdx}" data-sfield="name" value="${sub.name ?? ''}" /></td>
+                    <td class="font-extrabold text-[15px] text-emerald-900">
+                      <div class="flex items-center justify-between gap-2 px-2">
+                        <span data-sub-bill="${mIdx}-${sIdx}" class="whitespace-nowrap">৳${formatNum(b)}</span>
+                        <select data-assign-mm="${mIdx}" data-assign-sub="${sIdx}" data-assign-bill="${b}" class="w-36 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-500 rounded px-1.5 py-1 cursor-pointer">
+                          <option value="">ভাড়াটিয়ায় পাঠান...</option>${opts}
+                        </select>
+                      </div>
+                    </td>
+                    <td><input class="sheet-input" type="number" data-midx="${mIdx}" data-sidx="${sIdx}" data-sfield="currReading" value="${sub.currReading ?? ''}" /></td>
+                    <td><input class="sheet-input" type="number" data-midx="${mIdx}" data-sidx="${sIdx}" data-sfield="prevReading" value="${sub.prevReading ?? ''}" /></td>
+                    <td data-sub-units="${mIdx}-${sIdx}" class="font-extrabold text-[15px] text-emerald-950">${formatNum(u)}</td>
+                    <td class="font-bold text-sm text-slate-700">৳${finalRate.toFixed(2)}</td>
+                    <td><button type="button" data-del-mm="${mIdx}" data-del-sub="${sIdx}" class="text-red-600 hover:text-red-800 font-bold px-2 py-1 cursor-pointer">✕</button></td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      });
+
+      container.innerHTML = cards.join('');
+      updateElectricSummaryAndRow(0);
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildElectricExcelWorksheetHtml(sheet) {
+      const meters = Array.isArray(sheet.mainMeters) ? sheet.mainMeters : [];
+      let mainTotalBillAll = 0;
+      let mainTotalUnitsAll = 0;
+      let subTotalUnitsAll = 0;
+      let subTotalBillAll = 0;
+      let subCountAll = 0;
+
+      const meterBlocks = meters.map((mm) => {
+        const { finalRate } = getMainMeterRate(mm);
+        const mBill = toNum(mm.totalBill);
+        const mUnits = toNum(mm.totalUnits);
+        mainTotalBillAll += mBill;
+        mainTotalUnitsAll += mUnits;
+
+        let groupUnits = 0;
+        let groupBill = 0;
+
+        const subRows = (mm.subs || []).map((sub, sIdx) => {
+          const prev = toNum(sub.prevReading);
+          const curr = toNum(sub.currReading);
+          const usedUnits = Math.max(0, curr - prev);
+          const subBill = Math.round(usedUnits * finalRate);
+          groupUnits += usedUnits;
+          groupBill += subBill;
+          subCountAll += 1;
+
+          return `<tr>
+            <td style="border:1px solid #6fa875;padding:6px;text-align:center;">সাব-${sub.subNo || sIdx + 1}</td>
+            <td style="border:1px solid #6fa875;padding:6px;text-align:center;">${escapeHtml(sub.name || '')}</td>
+            <td style="border:1px solid #6fa875;padding:6px;text-align:center;">${escapeHtml(sub.rentName || '')}</td>
+            <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${curr}</td>
+            <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${prev}</td>
+            <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${usedUnits}</td>
+            <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${finalRate.toFixed(2)}</td>
+            <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${subBill}</td>
+          </tr>`;
+        }).join('');
+
+        subTotalUnitsAll += groupUnits;
+        subTotalBillAll += groupBill;
+
+        const remUnits = mUnits - groupUnits;
+        const diffBill = mBill - groupBill;
+        const diffLabel = diffBill >= 0 ? 'ভর্তুকি' : 'অতিরিক্ত';
+
+        return `
+          <br/>
+          <table border="1" style="border-collapse:collapse;font-family:'SolaimanLipi','Noto Serif Bengali',sans-serif;width:100%;">
+            <thead>
+              <tr>
+                <th colspan="8" style="background:#2e7d32;color:#ffffff;font-size:12pt;padding:7px;text-align:left;">
+                  মূল মিটার: ${escapeHtml(mm.id)} | মূল বিল: ৳${mBill} | মূল ইউনিট: ${mUnits} | বাকি ইউনিট: ${remUnits} | ${diffLabel}: ৳${Math.abs(diffBill)}
+                </th>
+              </tr>
+              <tr style="background:#388e3c;color:#ffffff;font-weight:bold;">
+                <th style="border:1px solid #6fa875;padding:6px;">সাব নং</th>
+                <th style="border:1px solid #6fa875;padding:6px;">সাব-মিটার নাম</th>
+                <th style="border:1px solid #6fa875;padding:6px;">ভাড়াটিয়া</th>
+                <th style="border:1px solid #6fa875;padding:6px;">বর্তমান ইউনিট</th>
+                <th style="border:1px solid #6fa875;padding:6px;">আগের ইউনিট</th>
+                <th style="border:1px solid #6fa875;padding:6px;">ব্যবহৃত ইউ</th>
+                <th style="border:1px solid #6fa875;padding:6px;">রেট (৳/ইউ)</th>
+                <th style="border:1px solid #6fa875;padding:6px;">কারেন্ট বিল</th>
+              </tr>
+            </thead>
+            <tbody>${subRows}</tbody>
+            <tfoot>
+              <tr style="background:#e8f5e9;font-weight:bold;">
+                <td colspan="5" style="border:1px solid #6fa875;padding:6px;text-align:center;">মূল মিটার ${escapeHtml(mm.id)} মোট</td>
+                <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${groupUnits}</td>
+                <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${finalRate.toFixed(2)}</td>
+                <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${groupBill}</td>
+              </tr>
+            </tfoot>
+          </table>
+        `;
+      }).join('');
+
+      const overallSubsidy = mainTotalBillAll - subTotalBillAll;
+      const overallLabel = overallSubsidy >= 0 ? 'আমার ভর্তুকি (কম আদায়)' : 'অতিরিক্ত আদায়';
+
+      return `
+        <table border="1" style="border-collapse:collapse;font-family:'SolaimanLipi','Noto Serif Bengali',sans-serif;width:100%;">
+          <thead>
+            <tr><th colspan="6" style="background:#1b5e20;color:#ffffff;font-size:15pt;padding:10px;">${escapeHtml(sheet.title)} — কারেন্ট বিল হিসাব</th></tr>
+            <tr style="background:#388e3c;color:#ffffff;font-weight:bold;">
+              <th style="border:1px solid #6fa875;padding:6px;">মূল মিটার সংখ্যা</th>
+              <th style="border:1px solid #6fa875;padding:6px;">মূল মোট ইউনিট</th>
+              <th style="border:1px solid #6fa875;padding:6px;">মূল মোট বিল</th>
+              <th style="border:1px solid #6fa875;padding:6px;">সাব-মিটার সংখ্যা</th>
+              <th style="border:1px solid #6fa875;padding:6px;">সাব মোট ইউনিট / বিল</th>
+              <th style="border:1px solid #6fa875;padding:6px;">${escapeHtml(overallLabel)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#e8f5e9;font-weight:bold;">
+              <td style="border:1px solid #6fa875;padding:6px;text-align:center;">${meters.length} টি</td>
+              <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${mainTotalUnitsAll}</td>
+              <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${mainTotalBillAll}</td>
+              <td style="border:1px solid #6fa875;padding:6px;text-align:center;">${subCountAll} টি</td>
+              <td style="border:1px solid #6fa875;padding:6px;text-align:right;">${subTotalUnitsAll} ইউ / ৳${subTotalBillAll}</td>
+              <td style="border:1px solid #6fa875;padding:6px;text-align:right;">৳${Math.abs(overallSubsidy)}</td>
+            </tr>
+          </tbody>
+        </table>
+        ${meterBlocks}
+      `;
+    }
+
+    function exportExcel() {
+      const sheet = getActiveSheet();
+      const headers = ['তারিখ', 'নাম', 'ভাড়া', 'পানি', 'ঝাড়ু', 'ময়লা', 'পিছনে বাকি', 'গ্যাস', 'কারেন্ট', 'অগ্রিম দেয়া', 'মোট', 'অগ্রিম কাটা', 'জমা', 'বাকি', 'নিয়েছে'];
+      const sum = { rent: 0, water: 0, broom: 0, trash: 0, prevDue: 0, gas: 0, electric: 0, advanceGiven: 0, gross: 0, advanceDeducted: 0, paid: 0, due: 0 };
+
+      const bodyRows = sheet.rows.map((r) => {
+        const calc = computeRow(r);
+        NUM_FIELDS.forEach((f) => { sum[f] += toNum(r[f]); });
+        sum.gross += calc.gross;
+        sum.due += calc.due;
+        const cells = [
+          r.date ?? '', r.name ?? '', toNum(r.rent), toNum(r.water), toNum(r.broom), toNum(r.trash),
+          toNum(r.prevDue), toNum(r.gas), toNum(r.electric), toNum(r.advanceGiven), calc.gross,
+          toNum(r.advanceDeducted), toNum(r.paid), calc.due, r.collector ?? ''
+        ];
+        return '<tr>' + cells.map((c, ci) => {
+          const isNum = ci >= 2 && ci <= 13;
+          return `<td style="border:1px solid #6fa875;padding:6px;text-align:${isNum ? 'right' : 'center'};">${escapeHtml(c)}</td>`;
+        }).join('') + '</tr>';
+      }).join('');
+
+      const totalRow = `<tr style="background:#1b5e20;color:#ffffff;font-weight:bold;">
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:center;">মোট</td>
+        <td style="border:1px solid #1b5e20;padding:7px;"></td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.rent}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.water}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.broom}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.trash}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.prevDue}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.gas}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.electric}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.advanceGiven}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.gross}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.advanceDeducted}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.paid}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;text-align:right;">${sum.due}</td>
+        <td style="border:1px solid #1b5e20;padding:7px;"></td>
+      </tr>`;
+
+      const electricSectionHtml = buildElectricExcelWorksheetHtml(sheet);
+
+      const html = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="UTF-8" />
+  <xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>ভাড়ার হিসাব</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet><x:ExcelWorksheet><x:Name>কারেন্ট বিল হিসাব</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml>
+</head>
+<body>
+  <table border="1" style="border-collapse:collapse;font-family:'SolaimanLipi','Noto Serif Bengali',sans-serif;">
+    <thead>
+      <tr><th colspan="15" style="background:#1b5e20;color:#ffffff;font-size:16pt;padding:10px;">${escapeHtml(sheet.title)} — ভাড়ার হিসাব</th></tr>
+      <tr style="background:#388e3c;color:#ffffff;font-weight:bold;">
+        ${headers.map((h) => `<th style="border:1px solid #6fa875;padding:7px;">${escapeHtml(h)}</th>`).join('')}
+      </tr>
+    </thead>
+    <tbody>${bodyRows}</tbody>
+    <tfoot>${totalRow}</tfoot>
+  </table>
+  <br/><br/>
+  ${electricSectionHtml}
+</body>
+</html>`;
+
+      const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const safeName = String(sheet.title || 'vara_hisab').replace(/[\\/:*?"<>|]+/g, '_');
+      const fileName = `${safeName}_ভাড়া_ও_কারেন্ট.xls`;
+
+      if (window.AndroidExporter && typeof window.AndroidExporter.saveBase64File === 'function') {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          window.AndroidExporter.saveBase64File(fileName, String(reader.result || ''));
+        };
+        reader.readAsDataURL(blob);
+        showToast('ভাড়া ও কারেন্ট বিলের Excel ডাউনলোড হচ্ছে...');
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ভাড়া ও কারেন্ট বিলের Excel ফাইল ডাউনলোড হয়েছে');
+    }
+
+    function openShareModal(idx) {
+      const sheet = getActiveSheet();
+      const row = sheet.rows[idx];
+      if (!row) return;
+      const calc = computeRow(row);
+      const lines = [
+        `📋 ${sheet.title}`, '━━━━━━━━━━━━━━━━',
+        `নাম: ${row.name || '—'}`, `তারিখ: ${row.date || '—'}`, '────────────────'
+      ];
+      [['ভাড়া', row.rent], ['পানি', row.water], ['ঝাড়ু', row.broom], ['ময়লা', row.trash], ['পিছনে বাকি', row.prevDue], ['গ্যাস', row.gas], ['কারেন্ট', row.electric], ['অগ্রিম দেয়া', row.advanceGiven]]
+        .forEach(([k, v]) => { if (toNum(v) > 0) lines.push(`${k}: ৳${formatNum(toNum(v))}`); });
+      lines.push('────────────────', `মোট বিল: ৳${formatNum(calc.gross)}`);
+      if (toNum(row.advanceDeducted) > 0) lines.push(`অগ্রিম কাটা: ৳${formatNum(toNum(row.advanceDeducted))}`);
+      if (toNum(row.paid) > 0) lines.push(`জমা: ৳${formatNum(toNum(row.paid))}`);
+      if (row.collector) lines.push(`আদায়কারী: ${row.collector}`);
+      document.getElementById('shareBillTitle').textContent = `${row.name || 'ভাড়াটিয়া'} - বিলের বিবরণ`;
+      document.getElementById('shareBillText').value = lines.join('\n');
+      const modal = document.getElementById('shareBillModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    const overflowMenuBtn = document.getElementById('overflowMenuBtn');
+    const overflowMenuPanel = document.getElementById('overflowMenuPanel');
+    const closeOverflowMenu = () => {
+      overflowMenuPanel.classList.add('hidden');
+      overflowMenuBtn.setAttribute('aria-expanded', 'false');
+    };
+    overflowMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = overflowMenuPanel.classList.contains('hidden');
+      overflowMenuPanel.classList.toggle('hidden', !isHidden);
+      overflowMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+    document.addEventListener('click', (e) => {
+      if (!overflowMenuPanel.contains(e.target) && !overflowMenuBtn.contains(e.target)) closeOverflowMenu();
+    });
+    ['nextMonthBtn', 'addRowBtn', 'exportExcelBtn', 'installAppBtn'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('click', () => closeOverflowMenu());
+    });
+
+    const backupSettingsModal = document.getElementById('backupSettingsModal');
+    const openBackupModal = () => {
+      closeOverflowMenu();
+      updateBackupUI();
+      applyThemeMode();
+      backupSettingsModal.classList.remove('hidden');
+      backupSettingsModal.classList.add('flex');
+    };
+    const closeBackupModal = () => {
+      backupSettingsModal.classList.add('hidden');
+      backupSettingsModal.classList.remove('flex');
+    };
+    document.getElementById('backupSettingsBtn').addEventListener('click', openBackupModal);
+    document.getElementById('closeBackupModalBtn').addEventListener('click', closeBackupModal);
+    document.getElementById('doneBackupModalBtn').addEventListener('click', closeBackupModal);
+    backupSettingsModal.addEventListener('click', (e) => {
+      if (e.target === backupSettingsModal) closeBackupModal();
+    });
+
+    document.querySelectorAll('.theme-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        themeMode = btn.dataset.themeMode;
+        try { localStorage.setItem(THEME_PREF_KEY, themeMode); } catch (_) {}
+        applyThemeMode();
+        const label = themeMode === 'dark' ? 'ডার্ক মোড' : themeMode === 'light' ? 'লাইট মোড' : 'সিস্টেম থিম';
+        showToast(`${label} চালু হয়েছে`);
+      });
+    });
+
+    document.getElementById('gmailSignInBtn').addEventListener('click', () => {
+      const input = document.getElementById('gmailInput');
+      const email = (input.value || '').trim().toLowerCase();
+      if (!email || !email.includes('@')) return showToast('সঠিক Gmail ঠিকানা লিখুন');
+      gmailAccount = email;
+      try { localStorage.setItem(GMAIL_ACCOUNT_KEY, gmailAccount); } catch (_) {}
+      updateBackupUI();
+      showToast(`${gmailAccount} যুক্ত হয়েছে`);
+    });
+
+    document.getElementById('gmailSignOutBtn').addEventListener('click', () => {
+      gmailAccount = '';
+      try { localStorage.removeItem(GMAIL_ACCOUNT_KEY); } catch (_) {}
+      document.getElementById('gmailInput').value = '';
+      updateBackupUI();
+      showToast('জিমেইল লগআউট হয়েছে');
+    });
+
+    document.getElementById('backupNowCloudBtn').addEventListener('click', () => {
+      if (!gmailAccount) return showToast('আগে গুগল জিমেইল দিয়ে লগইন করুন');
+      const sheet = getActiveSheet();
+      saveAccountBackup(gmailAccount, sheet.title);
+      updateBackupUI();
+      showToast(`${gmailAccount}-এ ব্যাকআপ সংরক্ষিত হয়েছে`);
+    });
+
+    document.getElementById('restoreCloudBtn').addEventListener('click', () => {
+      if (!gmailAccount) return showToast('আগে গুগল জিমেইল দিয়ে লগইন করুন');
+      const record = loadAccountBackup(gmailAccount);
+      if (!record?.archive?.sheets?.length) return showToast('এই জিমেইলে কোনো ব্যাকআপ পাওয়া যায়নি');
+      archive = record.archive;
+      saveArchive();
+      renderMonthSwitcher();
+      activePage === 'electric' ? renderElectricTable() : renderTable();
+      showToast('অনলাইন থেকে ডাটা ফিরিয়ে আনা হয়েছে');
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (themeMode === 'system') applyThemeMode();
+      });
+    }
+
+    const columnManagerModal = document.getElementById('columnManagerModal');
+    const closeColumnManagerModal = () => {
+      columnManagerModal.classList.add('hidden');
+      columnManagerModal.classList.remove('flex');
+    };
+    document.getElementById('columnManagerBtn').addEventListener('click', () => {
+      closeOverflowMenu();
+      renderColumnManagerList();
+      columnManagerModal.classList.remove('hidden');
+      columnManagerModal.classList.add('flex');
+    });
+    document.getElementById('closeColumnManagerXBtn').addEventListener('click', closeColumnManagerModal);
+    document.getElementById('confirmColumnManagerBtn').addEventListener('click', closeColumnManagerModal);
+    columnManagerModal.addEventListener('click', (e) => {
+      if (e.target === columnManagerModal) closeColumnManagerModal();
+    });
+    document.getElementById('columnListContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-toggle-col]');
+      if (!btn) return;
+      const key = btn.dataset.toggleCol;
+      const idx = visibleColumns.indexOf(key);
+      if (idx >= 0) {
+        if (visibleColumns.length <= 1) return showToast('কমপক্ষে ১টি কলাম দৃশ্যমান থাকতে হবে');
+        visibleColumns.splice(idx, 1);
+      } else {
+        visibleColumns.push(key);
+      }
+      saveVisibleColumns();
+      renderColumnManagerList();
+    });
+    document.getElementById('collectionModeBtn').addEventListener('click', () => {
+      visibleColumns = [...COLLECTION_MODE_KEYS];
+      saveVisibleColumns();
+      renderColumnManagerList();
+      showToast('আদায় মোড (৪) চালু হয়েছে');
+    });
+    document.getElementById('showAllColumnsBtn').addEventListener('click', () => {
+      visibleColumns = RENT_COLUMNS.map((c) => c.key);
+      saveVisibleColumns();
+      renderColumnManagerList();
+      showToast('সব কলাম (সম্পূর্ণ পেজ) দেখানো হচ্ছে');
+    });
+
+    document.getElementById('bannerTitle').addEventListener('blur', (e) => {
+      const sheet = getActiveSheet();
+      sheet.title = e.target.textContent.trim() || sheet.title;
+      saveArchive();
+      renderMonthSwitcher();
+    });
+    document.getElementById('monthSwitcher').addEventListener('change', (e) => {
+      archive.activeId = e.target.value;
+      saveArchive();
+      renderMonthSwitcher();
+      activePage === 'electric' ? renderElectricTable() : renderTable();
+    });
+
+    const deleteMonthModal = document.getElementById('deleteMonthModal');
+    document.getElementById('deleteMonthBtn').addEventListener('click', () => {
+      if (archive.sheets.length <= 1) return showToast('কমপক্ষে একটি মাসের শিট থাকতে হবে');
+      const current = getActiveSheet();
+      document.getElementById('deleteMonthTitleText').textContent = `"${current.title}"`;
+      deleteMonthModal.classList.remove('hidden');
+      deleteMonthModal.classList.add('flex');
+    });
+    document.getElementById('cancelDeleteMonthBtn').addEventListener('click', () => {
+      deleteMonthModal.classList.add('hidden');
+      deleteMonthModal.classList.remove('flex');
+    });
+    document.getElementById('confirmDeleteMonthBtn').addEventListener('click', () => {
+      if (archive.sheets.length <= 1) {
+        deleteMonthModal.classList.add('hidden');
+        deleteMonthModal.classList.remove('flex');
+        return showToast('কমপক্ষে একটি মাসের শিট থাকতে হবে');
+      }
+      const current = getActiveSheet();
+      archive.sheets = archive.sheets.filter((s) => s.id !== current.id);
+      archive.activeId = archive.sheets[archive.sheets.length - 1].id;
+      saveArchive();
+      renderMonthSwitcher();
+      activePage === 'electric' ? renderElectricTable() : renderTable();
+      deleteMonthModal.classList.add('hidden');
+      deleteMonthModal.classList.remove('flex');
+      showToast('শিটটি মুছে ফেলা হয়েছে');
+    });
+
+    document.getElementById('tabRentBtn').addEventListener('click', () => setActivePage('rent'));
+    document.getElementById('tabElectricBtn').addEventListener('click', () => setActivePage('electric'));
+    document.getElementById('searchInput').addEventListener('input', () => {
+      activePage === 'electric' ? renderElectricTable() : renderTable();
+    });
+    document.querySelectorAll('.rent-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rentStatusFilter = btn.dataset.rentFilter;
+        document.querySelectorAll('.rent-filter-btn').forEach((b) => {
+          const active = b.dataset.rentFilter === rentStatusFilter;
+          b.className = `rent-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold border transition cursor-pointer ${active ? 'bg-emerald-600 border-emerald-400 text-white shadow-sm' : 'bg-emerald-900/60 border-emerald-700/80 text-emerald-100 hover:bg-emerald-800'}`;
+        });
+        renderTable();
+      });
+    });
+
+    const mainMeterModal = document.getElementById('mainMeterModal');
+    const updateRatePreview = () => {
+      const bill = toNum(document.getElementById('mmBillInput').value);
+      const units = toNum(document.getElementById('mmUnitsInput').value);
+      const extra = toNum(document.getElementById('mmExtraRateInput').value);
+      const base = units > 0 ? bill / units : 0;
+      document.getElementById('mmRatePreview').textContent = `মূল রেট: ৳${base.toFixed(2)} / ইউনিট → সাব-মিটার রেট (+৳${extra}): ৳${(base + extra).toFixed(2)} / ইউনিট`;
+    };
+    ['mmBillInput', 'mmUnitsInput', 'mmExtraRateInput'].forEach((id) => document.getElementById(id).addEventListener('input', updateRatePreview));
+
+    document.getElementById('addMainMeterBtn').addEventListener('click', () => {
+      const sheet = getActiveSheet();
+      sheet.mainMeters.push({ id: `নতুন-${sheet.mainMeters.length + 1}`, totalBill: 0, totalUnits: 0, extraPerUnit: 1, subs: [{ subNo: 1, name: '', rentName: '', prevReading: 0, currReading: 0 }] });
+      saveArchive(); renderElectricTable(); showToast('নতুন মূল মিটার যোগ করা হয়েছে');
+    });
+    document.getElementById('addElectricRowBtn').addEventListener('click', () => {
+      const last = getActiveSheet().mainMeters.at(-1);
+      if (!last) return;
+      last.subs.push({ subNo: last.subs.length + 1, name: '', rentName: '', prevReading: 0, currReading: 0 });
+      saveArchive(); renderElectricTable(); showToast('নতুন সাব-মিটার যোগ করা হয়েছে');
+    });
+    document.getElementById('electricGroupsContainer').addEventListener('input', (e) => {
+      const { midx, sidx, sfield } = e.target.dataset;
+      if (midx === undefined || sidx === undefined || !sfield) return;
+      const mIdx = Number(midx);
+      const sIdx = Number(sidx);
+      getActiveSheet().mainMeters[mIdx].subs[sIdx][sfield] = e.target.value;
+      saveArchive();
+      if (sfield !== 'name') updateElectricSummaryAndRow(mIdx, sIdx);
+    });
+    document.getElementById('electricGroupsContainer').addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit-mm]');
+      if (editBtn) {
+        editingMainMeterId = Number(editBtn.dataset.editMm);
+        const mm = getActiveSheet().mainMeters[editingMainMeterId];
+        document.getElementById('mainMeterModalTitle').textContent = `মূল মিটার: ${mm.id}`;
+        document.getElementById('mmNumberInput').value = mm.id;
+        document.getElementById('mmBillInput').value = mm.totalBill;
+        document.getElementById('mmUnitsInput').value = mm.totalUnits;
+        document.getElementById('mmExtraRateInput').value = mm.extraPerUnit;
+        updateRatePreview();
+        mainMeterModal.classList.remove('hidden'); mainMeterModal.classList.add('flex');
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-mm]');
+      if (delBtn) {
+        getActiveSheet().mainMeters[Number(delBtn.dataset.delMm)].subs.splice(Number(delBtn.dataset.delSub), 1);
+        saveArchive(); renderElectricTable(); showToast('সাব-মিটার মুছে ফেলা হয়েছে');
+      }
+    });
+    document.getElementById('cancelMainMeterBtn').addEventListener('click', () => { mainMeterModal.classList.add('hidden'); mainMeterModal.classList.remove('flex'); });
+    document.getElementById('saveMainMeterBtn').addEventListener('click', () => {
+      if (editingMainMeterId === null) return;
+      const mm = getActiveSheet().mainMeters[editingMainMeterId];
+      mm.id = (document.getElementById('mmNumberInput').value || '').trim() || mm.id;
+      mm.totalBill = toNum(document.getElementById('mmBillInput').value);
+      mm.totalUnits = toNum(document.getElementById('mmUnitsInput').value);
+      mm.extraPerUnit = toNum(document.getElementById('mmExtraRateInput').value);
+      saveArchive(); renderElectricTable();
+      mainMeterModal.classList.add('hidden'); mainMeterModal.classList.remove('flex');
+      showToast('মূল মিটারের বিল ও সাব-মিটার রেট আপডেট হয়েছে');
+    });
+    document.getElementById('electricGroupsContainer').addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-assign-mm]');
+      if (!sel || sel.value === '') return;
+      const sheet = getActiveSheet();
+      const tenant = sheet.rows[Number(sel.value)];
+      if (!tenant) return;
+      const bill = toNum(sel.dataset.assignBill);
+      tenant.electric = bill;
+      const sub = sheet.mainMeters?.[Number(sel.dataset.assignMm)]?.subs?.[Number(sel.dataset.assignSub)];
+      if (sub) sub.rentName = String(tenant.name || '').trim();
+      saveArchive();
+      showToast(`${tenant.name || 'ভাড়াটিয়া'}-এর কারেন্ট ঘরে ৳${formatNum(bill)} যুক্ত হয়েছে`);
+    });
+    document.getElementById('syncElectricToRentBtn').addEventListener('click', () => {
+      const sheet = getActiveSheet();
+      const billMap = new Map();
+      sheet.mainMeters.forEach((mm) => {
+        const { finalRate } = getMainMeterRate(mm);
+        mm.subs.forEach((sub) => {
+          const key = String(sub.rentName || sub.name || '').trim();
+          if (key) billMap.set(key, Math.round(Math.max(0, toNum(sub.currReading) - toNum(sub.prevReading)) * finalRate));
+        });
+      });
+      let count = 0;
+      sheet.rows.forEach((r) => {
+        const key = String(r.name || '').trim();
+        if (billMap.has(key)) { r.electric = billMap.get(key); count++; }
+      });
+      saveArchive();
+      showToast(`${count} জনের কারেন্ট বিল ভাড়ার শিটে পাঠানো হয়েছে`);
+    });
+
+    document.getElementById('addRowBtn').addEventListener('click', () => {
+      const sheet = getActiveSheet();
+      sheet.rows.push({ date: sheet.defaultDate || '-12-2026', name: '', rent: '', water: '', broom: '', trash: '', prevDue: '', gas: '', electric: '', advanceGiven: '', advanceDeducted: '', paid: '', collector: '' });
+      saveArchive(); renderTable(); showToast('নতুন সারি যোগ করা হয়েছে');
+    });
+    document.getElementById('rentTableBody').addEventListener('input', (e) => {
+      const { idx, field, num } = e.target.dataset;
+      if (idx === undefined || !field) return;
+      const i = Number(idx);
+      const sheet = getActiveSheet();
+      sheet.rows[i][field] = num === '1' ? String(e.target.value).replace(/,/g, '') : e.target.value;
+      saveArchive();
+      const calc = computeRow(sheet.rows[i]);
+      const g = document.querySelector(`[data-gross-idx="${i}"]`);
+      const d = document.querySelector(`[data-due-idx="${i}"]`);
+      if (g) g.textContent = formatNum(calc.gross);
+      if (d) { d.textContent = formatNum(calc.due); d.className = `font-black text-[17.5px] ${calc.due > 0 ? 'text-red-700' : 'text-emerald-800'}`; }
+      updateTotals();
+    });
+    document.getElementById('rentTableBody').addEventListener('focusout', (e) => {
+      if (e.target.dataset?.num === '1') e.target.value = formatInputVal(e.target.value);
+    });
+    document.getElementById('rentTableBody').addEventListener('click', (e) => {
+      const shareBtn = e.target.closest('[data-share]');
+      if (shareBtn) return openShareModal(Number(shareBtn.dataset.share));
+      const delBtn = e.target.closest('[data-del]');
+      if (!delBtn) return;
+      getActiveSheet().rows.splice(Number(delBtn.dataset.del), 1);
+      saveArchive(); renderTable(); showToast('সারি মুছে ফেলা হয়েছে');
+    });
+
+    const shareBillModal = document.getElementById('shareBillModal');
+    document.getElementById('closeShareModalBtn').addEventListener('click', () => { shareBillModal.classList.add('hidden'); shareBillModal.classList.remove('flex'); });
+    document.getElementById('copyBillTextBtn').addEventListener('click', () => {
+      const ta = document.getElementById('shareBillText');
+      ta.select();
+      navigator.clipboard?.writeText(ta.value).catch(() => document.execCommand('copy'));
+      showToast('বিলের টেক্সট কপি হয়েছে');
+    });
+    document.getElementById('whatsappShareBtn').addEventListener('click', () => window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById('shareBillText').value)}`, '_blank'));
+
+    document.getElementById('exportExcelBtn').addEventListener('click', exportExcel);
+
+    const nextMonthModal = document.getElementById('nextMonthModal');
+    document.getElementById('nextMonthBtn').addEventListener('click', () => {
+      const current = getActiveSheet();
+      const badge = extractBadgeLabel(current);
+      const idx = BANGLA_MONTHS.findIndex((m) => badge.startsWith(m));
+      if (idx !== -1) {
+        const nextMonth = BANGLA_MONTHS[(idx + 1) % 12];
+        const yearMatch = badge.match(/\d{4}/);
+        const yearNum = yearMatch ? Number(yearMatch[0]) + (idx === 11 ? 1 : 0) : 2027;
+        document.getElementById('nextMonthTitleInput').value = `${nextMonth} মাসের ভাড়া ${yearNum} সালে উঠানো হলো`;
+      } else {
+        document.getElementById('nextMonthTitleInput').value = `${badge} (পরবর্তী মাস)`;
+      }
+      document.getElementById('nextMonthDateInput').value = '-01-2027';
+      nextMonthModal.classList.remove('hidden'); nextMonthModal.classList.add('flex');
+    });
+    document.getElementById('cancelNextMonthBtn').addEventListener('click', () => { nextMonthModal.classList.add('hidden'); nextMonthModal.classList.remove('flex'); });
+    document.getElementById('confirmNextMonthBtn').addEventListener('click', () => {
+      const current = getActiveSheet();
+      const newTitle = (document.getElementById('nextMonthTitleInput').value || '').trim() || 'নতুন মাসের ভাড়া উঠানো হলো';
+      const newDate = (document.getElementById('nextMonthDateInput').value || '').trim() || '-01-2027';
+      const newId = 'sheet-' + Date.now();
+      archive.sheets.push({
+        id: newId,
+        title: newTitle,
+        defaultDate: newDate,
+        rows: current.rows.map((r) => ({
+          date: newDate, name: r.name, rent: r.rent, water: r.water, broom: r.broom, trash: r.trash,
+          prevDue: computeRow(r).due > 0 ? computeRow(r).due : '', gas: '', electric: '', advanceGiven: '', advanceDeducted: '', paid: '', collector: r.collector || ''
+        }))
+      });
+      archive.activeId = newId;
+      saveArchive(); renderMonthSwitcher(); renderTable();
+      nextMonthModal.classList.add('hidden'); nextMonthModal.classList.remove('flex');
+      showToast('নতুন মাসের শিট তৈরি হয়েছে');
+    });
+
+    applyThemeMode();
+    renderMonthSwitcher();
+    renderTable();
+    saveArchive();
+
+    // PWA
+    (() => {
+      try {
+        const icon = `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#1b5e20"/><path d="M128 248L256 136l128 112v144a24 24 0 0 1-24 24H152a24 24 0 0 1-24-24V248z" fill="#e8f5e9"/><rect x="224" y="296" width="64" height="120" rx="8" fill="#1b5e20"/></svg>')}`;
+        document.getElementById('appleTouchIconLink').href = icon;
+        const manifest = new Blob([JSON.stringify({ name: 'ভাড়ার হিসাব ও আদায় ব্যবস্থাপনা', short_name: 'ভাড়ার হিসাব', start_url: './', scope: './', display: 'standalone', background_color: '#f0f4f0', theme_color: '#1b5e20', icons: [{ src: icon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }] })], { type: 'application/manifest+json' });
+        document.getElementById('pwaManifestLink').href = URL.createObjectURL(manifest);
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          const sw = new Blob([`const C='rent-pwa-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./']).catch(()=>{})));self.skipWaiting();});self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});`], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(sw)).catch(() => {});
+        }
+        let promptEvent = null;
+        const installBtn = document.getElementById('installAppBtn');
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); promptEvent = e; installBtn.classList.remove('hidden'); });
+        installBtn.addEventListener('click', async () => {
+          if (!promptEvent) return showToast('ব্রাউজার মেনু (⋮) থেকে "Add to Home screen" চাপুন');
+          promptEvent.prompt();
+          const res = await promptEvent.userChoice;
+          promptEvent = null;
+          installBtn.classList.add('hidden');
+          if (res?.outcome === 'accepted') showToast('অ্যাপটি হোম স্ক্রিনে ইনস্টল হয়েছে');
+        });
+        window.addEventListener('appinstalled', () => { promptEvent = null; installBtn.classList.add('hidden'); showToast('হোম স্ক্রিনে যুক্ত হয়েছে'); });
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
